@@ -13,6 +13,7 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -30,6 +31,9 @@ public class TrueGuardianKiller implements LootItemCondition {
 		return victim instanceof GaiaGuardianEntity gg
 				&& context.getOptional(LootContextParams.ATTACKING_ENTITY) == gg.trueKiller;
 	}
+
+	@Override
+	public void validate(ValidationContext context) {}
 
 	@Override
 	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {

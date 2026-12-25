@@ -22,7 +22,7 @@ import vazkii.botania.common.helper.PlayerHelper;
 
 import java.util.Set;
 
-public class RealPlayerCondition implements LootItemCondition {
+public class RealPlayerCondition implements LootItemCondition.ContextUser {
 	public static final RealPlayerCondition INSTANCE = new RealPlayerCondition();
 	public static final MapCodec<RealPlayerCondition> CODEC = MapCodec.unit(INSTANCE);
 
@@ -34,7 +34,8 @@ public class RealPlayerCondition implements LootItemCondition {
 		return PlayerHelper.isTruePlayer(player);
 	}
 
-	public Set<ContextKey<?>> getReferencedContextParams() {
+	@Override
+	public Set<ContextKey<?>> getRequiredParams() {
 		return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
 	}
 

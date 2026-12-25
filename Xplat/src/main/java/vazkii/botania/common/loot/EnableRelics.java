@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import vazkii.botania.xplat.BotaniaConfig;
@@ -26,6 +27,9 @@ public class EnableRelics implements LootItemCondition {
 	public boolean test(LootContext context) {
 		return BotaniaConfig.common().relicsEnabled();
 	}
+
+	@Override
+	public void validate(ValidationContext context) {}
 
 	@Override
 	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
