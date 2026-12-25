@@ -35,7 +35,7 @@ public class RealPlayerCondition implements LootItemCondition.ContextUser {
 	}
 
 	@Override
-	public Set<ContextKey<?>> getRequiredParams() {
+	public Set<ContextKey<?>> requiredContextParams() {
 		return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
 	}
 
@@ -45,7 +45,7 @@ public class RealPlayerCondition implements LootItemCondition.ContextUser {
 	}
 
 	@Override
-	public MapCodec<? extends LootItemCondition> codec() {
+	public MapCodec<? extends LootItemCondition.ContextUser> codec() {
 		return CODEC;
 	}
 }
