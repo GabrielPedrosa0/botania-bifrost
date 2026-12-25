@@ -1,11 +1,11 @@
 [versions]
 # see https://fabricmc.net/develop/ for new versions
-fabric-loom = "1.18.4"
-fabric-loader = "0.19.5"
-fabric-api = "0.163.0+26.3"
+fabric-loom = "1.19.7"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.4+26.4"
 
 # see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-mdg = "2.0.148"
+mdg = "2.0.150"
 
 # we need to manually depend on mixin (+extras) in common
 # PORT-26.3: the versions Fabric Loader 0.19.5 and NeoForge 26.3.0.77 ship with.
@@ -18,20 +18,20 @@ jetbrains-annotations = "26.1.0"
 # PORT-26.3: still the 1.21.1 versions. Everything below Patchouli is disabled in the build files until the
 # mod has a 26.3 build (see PORTING.md, "Disabled for now"); Patchouli's jar is used for its API only.
 # PORT-26.3: the Patchouli 26.3 port (one version for all three artifacts)
-patchouli = "26.3-94+port.2"
+patchouli = "26.4-94+port.1"
 
 emi = "1.1.24+1.21.1"
 # PORT-26.3: JEI for 26.3 is a beta
-jei = "31.14.0.72"
-rei = "26.3.824"
-iris-fabric = "1.11.7+26.3-fabric"
+jei = "32.5.0.15"
+rei = "26.4.827"
+iris-fabric = "1.12.4+26.4-fabric"
 iris-neoforge = "1.11.7+26.3-neoforge"
 
 # PORT-26.3: Curios for 26.3 is a beta; Trinkets (dev.emi) ends at 1.21.1, so Fabric uses Trinkets Updated
 # (Patbox fork, MIT), which bundles the Yumi library it needs at runtime.
 curios = "17.0.0-beta.3+26.3"
-trinkets-updated = "4.2.1+26.3"
-yumi = "1.1.3+26.2"
+trinkets-updated = "4.3.0+26.4"
+yumi = "1.2.2+26.4"
 teamreborn-energy = "4.1.0"
 
 ears = "1.4.7"
@@ -68,11 +68,11 @@ emi-neoforge = { module = "dev.emi:emi-neoforge", version.ref = "emi" }
 
 # JEI
 # TODO: requiring a version number in the artifact ID is suboptimal
-jei-common-api = { module = "mezz.jei:jei-26.3-common-api", version.ref = "jei" }
-jei-fabric-full = { module = "mezz.jei:jei-26.3-fabric", version.ref = "jei" }
-jei-fabric-api = { module = "mezz.jei:jei-26.3-fabric-api", version.ref = "jei" }
-jei-neoforge-full = { module = "mezz.jei:jei-26.3-neoforge", version.ref = "jei" }
-jei-neoforge-api = { module = "mezz.jei:jei-26.3-neoforge-api", version.ref = "jei" }
+jei-common-api = { module = "mezz.jei:jei-26.4-common-api", version.ref = "jei" }
+jei-fabric-full = { module = "mezz.jei:jei-26.4-fabric", version.ref = "jei" }
+jei-fabric-api = { module = "mezz.jei:jei-26.4-fabric-api", version.ref = "jei" }
+jei-neoforge-full = { module = "mezz.jei:jei-26.4-neoforge", version.ref = "jei" }
+jei-neoforge-api = { module = "mezz.jei:jei-26.4-neoforge-api", version.ref = "jei" }
 
 # REI
 # (no Xplat/Common definition for REI, since it's Intermediary and thus useless to our Xplat module)

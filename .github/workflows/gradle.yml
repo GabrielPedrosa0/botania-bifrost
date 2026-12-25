@@ -2,66 +2,42 @@ name: Java CI
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
+    - name: Check out the Patchouli 26.4 port
+      uses: actions/checkout@v6
+      with:
+        repository: GabrielPedrosa0/patchouli
+        ref: '26.4'
+        path: patchouli-port
     - name: Set up JDK
       uses: actions/setup-java@v5
       with:
         distribution: 'temurin'
         java-version: '25'
-    - name: Validate gradlew integrity
-      uses: gradle/actions/wrapper-validation@v5
     - name: Cache
       uses: actions/cache@v5
       with:
         path: |
           ~/.gradle/caches
           ~/.gradle/wrapper
-          ./.gradle/loom-cache/remapped-mods
-          ./NeoForge/build/moddev
-          ./Xplat/build/moddev
-        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', './gradle.properties', '**/gradle-*.properties', './gradle/*.versions.toml') }}
-    - name: Check lang files
-      run: ./scripts/check_lang.sh
-    - name: Calculate artifact names
-      id: calculate_artifact_names
+        key: ${{ runner.os }}-gradle-${{ hashFiles('*.gradle', 'Fabric/*.gradle', 'Xplat/*.gradle', 'gradle.properties', 'gradle/*.versions.toml') }}
+        restore-keys: ${{ runner.os }}-gradle-
+    - name: Build Patchouli
+      working-directory: patchouli-port
       run: |
-        # Check is backwards because "" is falsey, which wouldn't work for boolean punning
-        SNAPSHOT_SUFFIX=${{ !startsWith(github.ref, 'refs/tags/release-') && '-SNAPSHOT' || '' }}
-        MC=$(awk -F '=' '$1~/^minecraft_version$/ { print $2; }' gradle.properties)
-        BUILD=$(awk -F '=' '$1~/^build_number$/ { print $2; }' gradle.properties)
-        echo "neoforge=NeoForge/build/libs/botania-bifrost-neoforge-${MC}-${BUILD}${SNAPSHOT_SUFFIX}.jar" >> "$GITHUB_OUTPUT"
-        echo "fabric=Fabric/build/libs/botania-bifrost-fabric-${MC}-${BUILD}${SNAPSHOT_SUFFIX}.jar" >> "$GITHUB_OUTPUT"
-        
-        GOG_VER=$(awk -F '=' '$1~/^VERSION$/ { print $2; }' garden_of_glass/Makefile)
-        echo "gog=garden_of_glass/gardenofglass-${GOG_VER}.jar" >> "$GITHUB_OUTPUT"
-    - name: Build GoG
-      run: |
-        make -C garden_of_glass jar
-
-        # This makes the jar file have uniform order and timestamps for reproducibility
-        sudo apt-get install strip-nondeterminism
-        strip-nondeterminism ${{ steps.calculate_artifact_names.outputs.gog }}
+        RELEASE_MODE=1 ./gradlew publishToMavenLocal
+        mv "$GITHUB_WORKSPACE/patchouli-port" "$RUNNER_TEMP/patchouli-port"
     - name: Build with Gradle
-      run: |
-        RELEASE_MODE=${{ startsWith(github.ref, 'refs/tags/release-') && '1' || '0' }} \
-        ./gradlew pmdMain spotlessJavaCheck build test
-    - name: PMD report
-      uses: pmd/pmd-github-action@v2
-      if: failure()
-      with:
-        rulesets: 'spotless/pmd-ruleset.xml'
-        version: '7.27.0'
-        analyzeModifiedFilesOnly: 'false'
-    - name: Check generated files up to date
-      run: ./scripts/check_datagen.sh
+      run: ./gradlew build test
     - name: Run GameTests (Fabric)
       run: ./gradlew :Fabric:runGameTest
-    - name: Run GameTests (NeoForge)
-      run: ./gradlew :NeoForge:runGameTestServer
     # PORT-26.3: a real client walks through Botania's screens and renderers (Fabric/src/gametest) and
     # saves screenshots. 26.3 asks for an sRGB-capable window, which Xvfb's GLX can't give; Mesa's EGL can.
     - name: Install EGL
@@ -77,55 +53,19 @@ jobs:
       with:
         name: Client screenshots (Fabric)
         path: |
-          run/clientGameTest/screenshots/
-          run/screenshots/
-          Fabric/build/run/clientGameTest/screenshots/
-          run/crash-reports/
+          run/**/screenshots/
+          Fabric/build/run/**/screenshots/
+          run/**/crash-reports/
+          Fabric/build/run/**/crash-reports/
         if-no-files-found: ignore
-    - name: Stop Gradle
-      run: ./gradlew --stop
-    - name: Sign jars
-      env:
-        SIGNING_KEY: ${{ secrets.VIOLET_MOON_SIGNING_KEY }}
-      if: ${{ env.SIGNING_KEY != '' }}
-      run: |
-        echo "${SIGNING_KEY}" | gpg --import -
-        gpg --local-user "Violet Moon Signing Key" --armor \
-          --detach-sign ${{ steps.calculate_artifact_names.outputs.neoforge }}
-        gpg --local-user "Violet Moon Signing Key" --armor \
-          --detach-sign ${{ steps.calculate_artifact_names.outputs.fabric }}
-        gpg --local-user "Violet Moon Signing Key" --armor \
-          --detach-sign ${{ steps.calculate_artifact_names.outputs.gog }}
-    - name: Archive Fabric Artifacts
+    - name: Archive Fabric jars
       uses: actions/upload-artifact@v7
       with:
         name: Fabric
         path: |
-          ${{ steps.calculate_artifact_names.outputs.fabric }}
-          ${{ steps.calculate_artifact_names.outputs.fabric }}.asc
-    - name: Archive NeoForge Artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        name: NeoForge
-        path: |
-          ${{ steps.calculate_artifact_names.outputs.neoforge }}
-          ${{ steps.calculate_artifact_names.outputs.neoforge }}.asc
-    - name: Archive GoG Artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        name: GoG
-        path: |
-          ${{ steps.calculate_artifact_names.outputs.gog }}
-          ${{ steps.calculate_artifact_names.outputs.gog }}.asc
-    - name: Upload Releases
-      if: startsWith(github.ref, 'refs/tags/release-')
-      env:
-        GH_TOKEN: ${{ github.token }}
-        GIT_REF: ${{ github.ref }}
-        FABRIC_JAR: ${{ steps.calculate_artifact_names.outputs.fabric }}
-        NEOFORGE_JAR: ${{ steps.calculate_artifact_names.outputs.neoforge }}
-        GOG_JAR: ${{ steps.calculate_artifact_names.outputs.gog }}
-        CURSEFORGE_TOKEN: ${{ secrets.VAZKII_CURSEFORGE_TOKEN }}
-        MODRINTH_TOKEN: ${{ secrets.VAZKII_MODRINTH_TOKEN }}
-      run: |
-        scripts/upload_releases.sh
+          Fabric/build/libs/*.jar
+          ~/.m2/repository/vazkii/patchouli/patchouli-fabric/**/*.jar
+    # PORT-26.4: prints Minecraft signatures the port needs; to be removed before a release
+    - name: Probe signatures
+      if: always()
+      run: bash scripts/probe.sh

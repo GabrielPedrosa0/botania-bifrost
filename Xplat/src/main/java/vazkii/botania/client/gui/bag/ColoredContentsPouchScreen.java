@@ -11,7 +11,7 @@ package vazkii.botania.client.gui.bag;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -53,7 +53,7 @@ public class ColoredContentsPouchScreen extends AbstractContainerScreen<ColoredC
 		int k = (width - imageWidth) / 2;
 		int l = (height - imageHeight) / 2;
 		// TODO: adjust for other row counts
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, k, l, 0, 0, imageWidth, imageHeight, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, k, l, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		List<TagKey<Item>> itemTypes = ColoredContentsPouchItem.getStoredItemTypes(menu.getPouch());
 		List<DyeColor> colors = ColorHelper.supportedColors().toList();

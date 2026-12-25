@@ -18,7 +18,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -58,7 +58,7 @@ public class ElvenTradeRecipeCategory extends BotaniaRecipeCategoryBase<ElvenTra
 		int startY = 25;
 		int stopX = 70;
 		int stopY = 73;
-		gui.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, startX, startY, stopX - startX, stopY - startY);
+		gui.blitSprite(GuiPipeline.TEXTURED, sprite, startX, startY, stopX - startX, stopY - startY);
 	}
 
 	@Override

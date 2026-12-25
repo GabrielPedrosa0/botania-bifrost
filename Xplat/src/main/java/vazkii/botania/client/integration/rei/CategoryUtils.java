@@ -12,7 +12,7 @@ import me.shedaniel.math.FloatingPoint;
 import me.shedaniel.math.Point;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 interface CategoryUtils {
@@ -22,7 +22,7 @@ interface CategoryUtils {
 	 */
 	static void drawOverlay(GuiGraphicsExtractor gui, Identifier texture, int x, int y, int u, int v, int width, int height) {
 		// PORT-26.3: the GUI pipeline blends by itself
-		gui.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, 256, 256);
+		gui.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, 256, 256);
 	}
 
 	/**

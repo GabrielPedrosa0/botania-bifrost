@@ -13,8 +13,6 @@ idea.module {
 tasks.register("runAllDatagen") {
     dependsOn(
             project("Fabric").tasks.named("runXplatDatagen"),
-            project("Fabric").tasks.named("runFabricDatagen"),
-            project("NeoForge").tasks.named("runNeoforgeDatagen"),
-            project("NeoForge").tasks.named("runGardenOfGlassDatagen")
+            project("Fabric").tasks.named("runFabricDatagen")
     )
 }

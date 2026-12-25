@@ -15,7 +15,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -60,7 +60,7 @@ public abstract class GuiButtonEntryMixin extends Button implements DogEnabler {
 	@Inject(method = "extractContents", at = @At("TAIL"))
 	private void renderDog(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
 		if (botania_enabledDog) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, BOTANIA_DOG_TEXTURE, (int) botania_dogPos, getY(), botania_dogPos % 100 < 50 ? 23 : 0, 0, 23, 19, 64, 64);
+			graphics.blit(GuiPipeline.TEXTURED, BOTANIA_DOG_TEXTURE, (int) botania_dogPos, getY(), botania_dogPos % 100 < 50 ? 23 : 0, 0, 23, 19, 64, 64);
 		}
 	}
 

@@ -11,7 +11,7 @@ package vazkii.botania.client.gui.box;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,7 +38,7 @@ public class TrinketCaseScreen extends AbstractContainerScreen<TrinketCaseMenu> 
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
 		this.mouseX = mouseX;
 		this.mouseY = mouseY;
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 		InventoryScreen.extractEntityInInventoryFollowsMouse(guiGraphics,
 				leftPos + 8, topPos + 8, leftPos + 57, topPos + 78,
 				30, 0.0625F, this.mouseX, this.mouseY, minecraft.player);

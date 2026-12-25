@@ -20,7 +20,7 @@ import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -85,6 +85,6 @@ public class ElvenTradeREICategory implements DisplayCategory<ElvenTradeREIDispl
 		TextureAtlasSprite sprite = gui.getSprite(new SpriteId(TextureAtlas.LOCATION_BLOCKS, BotaniaAPI.botaniaRL("block/alfheim_portal_swirl")));
 		int startX = point.x - 43;
 		int startY = point.y - 17;
-		gui.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, startX, startY, 48, 48);
+		gui.blitSprite(GuiPipeline.TEXTURED, sprite, startX, startY, 48, 48);
 	}
 }

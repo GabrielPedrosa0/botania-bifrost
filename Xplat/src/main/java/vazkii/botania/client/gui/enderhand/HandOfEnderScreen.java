@@ -12,7 +12,7 @@ package vazkii.botania.client.gui.enderhand;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,7 +33,7 @@ public class HandOfEnderScreen extends AbstractContainerScreen<HandOfEnderMenu> 
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
 		int xo = (this.width - this.imageWidth) / 2;
 		int yo = (this.height - this.imageHeight) / 2;
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo, 0, 0, this.imageWidth, CONTAINER_ROWS * 18 + 17, 256, 256);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo + CONTAINER_ROWS * 18 + 17, 0, 126, this.imageWidth, 96, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, xo, yo, 0, 0, this.imageWidth, CONTAINER_ROWS * 18 + 17, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, xo, yo + CONTAINER_ROWS * 18 + 17, 0, 126, this.imageWidth, 96, 256, 256);
 	}
 }
