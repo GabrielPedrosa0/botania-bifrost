@@ -23,6 +23,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -152,7 +153,7 @@ public final class RenderHelper {
 		RECTANGLE = makeLayer("rectangle_highlight", RenderSetup.nonOitBuilder(CoreShaders.POSITION_COLOR_TRANSLUCENT).sortOnUpload().createRenderSetup());
 		CIRCLE = makeLayer("circle_highlight", RenderSetup.nonOitBuilder(CoreShaders.POSITION_COLOR_TRANSLUCENT_TRIANGLES).createRenderSetup());
 
-		RED_STRING = makeLayer("red_string", RenderSetup.nonOitBuilder(RenderPipelines.LINES)
+		RED_STRING = makeLayer("red_string", RenderSetup.nonOitBuilder(RenderPipelines.lines(new RenderPipelines.LinesParameters(LineRenderPipelineVariant.SOLID, null)))
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup());
 		LINES_NO_DEPTH = makeLayer("lines_no_depth", RenderSetup.nonOitBuilder(CoreShaders.LINES_NO_DEPTH)
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup());

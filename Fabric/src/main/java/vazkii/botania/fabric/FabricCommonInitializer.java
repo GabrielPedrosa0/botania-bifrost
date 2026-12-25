@@ -89,6 +89,7 @@ import vazkii.botania.client.fx.BotaniaParticles;
 import vazkii.botania.common.BotaniaCapabilities;
 import vazkii.botania.common.BotaniaStats;
 import vazkii.botania.common.advancements.*;
+import vazkii.botania.common.block.dispenser.BotaniaDispenseBehaviors;
 import vazkii.botania.common.block.*;
 import vazkii.botania.common.block.block_entity.*;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
@@ -211,7 +212,9 @@ public class FabricCommonInitializer implements ModInitializer {
 		BotaniaBlockEntities.registerTiles(bind(BuiltInRegistries.BLOCK_ENTITY_TYPE));
 		BotaniaBlockEntities.registerAdditionalBlocks((type, block) -> ((FabricBlockEntityType) type).addValidBlock(block));
 		BotaniaItems.registerItems(boundForItem);
-		BotaniaBlocks.addDispenserBehaviours();
+		BotaniaDispenseBehaviors.registerTypes((id, codec) -> Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, id, codec));
+		DefaultItemComponentEvents.MODIFY.register(context -> BotaniaDispenseBehaviors.assignToItems((item, behavior) -> context.modify(item.asItem(),
+				(builder, lookup, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, lookup.getOrThrow(behavior)))));
 		BotaniaBlocks.addAxeStripping(this::registerAxeStripping);
 		BotaniaItems.registerCauldronInteractions();
 		for (Block b : List.of(BotaniaBlocks.DRY_GRASS_BLOCK, BotaniaBlocks.GOLDEN_GRASS_BLOCK,

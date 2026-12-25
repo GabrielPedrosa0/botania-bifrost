@@ -19,6 +19,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.UuidArgument;
 import net.minecraft.core.BlockPos;
@@ -60,10 +61,10 @@ public class SkyblockCommand {
 								.executes(ctx -> teleportToIsland(ctx, EntityArgument.getPlayer(ctx, "player")))
 						)
 						.then(Commands.argument("playerUuid", UuidArgument.uuid())
-								.suggests((ctx, builder) -> SuggestionContext.suggest(
+								.suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(
 										SkyblockSavedData.get(ctx.getSource().getLevel()).skyblocks
 												.values().stream().map(UUID::toString),
-										builder))
+										builder)))
 								.executes(ctx -> teleportToIsland(ctx, UuidArgument.getUuid(ctx, "playerUuid")))
 						)
 				)
@@ -73,10 +74,10 @@ public class SkyblockCommand {
 								.executes(ctx -> rebuildIsland(ctx, EntityArgument.getPlayer(ctx, "player")))
 						)
 						.then(Commands.argument("playerUuid", UuidArgument.uuid())
-								.suggests((ctx, builder) -> SuggestionContext.suggest(
+								.suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(
 										SkyblockSavedData.get(ctx.getSource().getLevel()).skyblocks
 												.values().stream().map(UUID::toString),
-										builder))
+										builder)))
 								.executes(ctx -> rebuildIsland(ctx, UuidArgument.getUuid(ctx, "playerUuid")))
 						)
 				);

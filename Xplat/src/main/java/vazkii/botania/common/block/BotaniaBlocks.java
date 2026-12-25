@@ -11,8 +11,6 @@ package vazkii.botania.common.block;
 import net.minecraft.core.*;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.*;
-import net.minecraft.core.dispenser.EquipmentDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -50,7 +48,6 @@ import vazkii.botania.api.state.enums.AlfheimPortalState;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
 import vazkii.botania.common.block.block_entity.flower.generating.HydroangeasBlockEntity;
 import vazkii.botania.common.block.corporea.*;
-import vazkii.botania.common.block.dispenser.*;
 import vazkii.botania.common.block.flower.*;
 import vazkii.botania.common.block.mana.*;
 import vazkii.botania.common.block.red_string.*;
@@ -3328,7 +3325,7 @@ public final class BotaniaBlocks {
 		);
 	}
 
-	private static PetalApothecaryBlock makePetalApothecary(String name, SoundType soundType, MapColor mapColor) {
+	private static PetalApothecaryBlock makePetalApothecary(String name, ResourceKey<BlockSoundSet> soundType, MapColor mapColor) {
 		return make(name, PetalApothecaryBlock::new, BlockBehaviour.Properties.of()
 				.strength(3.5F)
 				.instrument(NoteBlockInstrument.BASEDRUM)
@@ -3337,53 +3334,6 @@ public final class BotaniaBlocks {
 				.sound(soundType)
 				.mapColor(mapColor)
 		);
-	}
-
-	public static void addDispenserBehaviours() {
-		DispenserBlock.registerBehavior(BotaniaItems.WAND_OF_THE_FOREST, new WandBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.PHANTOM_INK, new PhantomInkBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.WAND_OF_THE_ELVEN_FOREST, new WandBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.FLORAL_OBEDIENCE_STICK, new StickBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.MANA_POOL_MINECART, new ManaPoolMinecartBehavior());
-		DispenserBlock.registerBehavior(FEL_PUMPKIN, new FelPumpkinBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.MANA_SPARK, new ManaSparkBehavior());
-		DispenserBlock.registerBehavior(
-				GAIA_HEAD, new OptionalDispenseItemBehavior() {
-					@Override
-					protected ItemStack execute(BlockSource blockSource, ItemStack item) {
-						setSuccess(EquipmentDispenseItemBehavior.dispenseEquipment(blockSource, item));
-						return item;
-					}
-				});
-
-		DispenseItemBehavior behavior = new CorporeaSparkBehavior();
-		DispenserBlock.registerBehavior(BotaniaItems.CORPOREA_SPARK, behavior);
-		DispenserBlock.registerBehavior(BotaniaItems.MASTER_CORPOREA_SPARK, behavior);
-		DispenserBlock.registerBehavior(BotaniaItems.CREATIVE_CORPOREA_SPARK, behavior);
-		DispenserBlock.registerBehavior(BotaniaItems.PURE_ENDER_ESSENCE, new ProjectileDispenseBehavior(BotaniaItems.PURE_ENDER_ESSENCE));
-		DispenserBlock.registerBehavior(BotaniaItems.ALFGLASS_FLASK, new EnderEssenceBottlingBehavior());
-
-		behavior = new GrassSeedsBehavior();
-		Item[] seedItems = {
-				BotaniaItems.PASTURE_SEEDS,
-				BotaniaItems.BOREAL_SEEDS,
-				BotaniaItems.INFESTATION_SPORES,
-				BotaniaItems.DRY_SEEDS,
-				BotaniaItems.GOLDEN_SEEDS,
-				BotaniaItems.VIVID_SEEDS,
-				BotaniaItems.SCORCHED_SEEDS,
-				BotaniaItems.INFUSED_SEEDS,
-				BotaniaItems.MUTATED_SEEDS,
-		};
-		for (Item seed : seedItems) {
-			DispenserBlock.registerBehavior(seed, behavior);
-		}
-
-		DispenserBlock.registerBehavior(BotaniaItems.MANASTEEL_SHEARS, new ShearsDispenseItemBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.ELEMENTIUM_SHEARS, new ShearsDispenseItemBehavior());
-		DispenserBlock.registerBehavior(BotaniaItems.VINE_BALL, new ProjectileDispenseBehavior(BotaniaItems.VINE_BALL));
-
-		SeedBehaviors.init();
 	}
 
 	public static void addAxeStripping(BiConsumer<Block, Block> registrationMethod) {

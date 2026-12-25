@@ -607,7 +607,7 @@ public class FabricXplatImpl implements XplatAbstractions {
 				.openableByWindCharge(canOpenByWindCharge)
 				.buttonActivatedByArrows(canButtonBeActivatedByArrows)
 				.pressurePlateActivationRule(pressurePlateSensitivity)
-				.soundType(soundType)
+				.blockSoundSet(soundType)
 				.doorCloseSound(doorClose)
 				.doorOpenSound(doorOpen)
 				.trapdoorCloseSound(trapdoorClose)
@@ -622,8 +622,8 @@ public class FabricXplatImpl implements XplatAbstractions {
 	@Override
 	public WoodType registerWoodType(String name, BlockSetType setType, ResourceKey<BlockSoundSet> soundType, ResourceKey<BlockSoundSet> hangingSignSoundType, SoundEvent fenceGateClose, SoundEvent fenceGateOpen) {
 		return WoodTypeBuilder.copyOf(WoodType.OAK)
-				.soundType(soundType)
-				.hangingSignSoundType(hangingSignSoundType)
+				.blockSoundSet(soundType)
+				.hangingSignBlockSoundSet(hangingSignSoundType)
 				.fenceGateCloseSound(fenceGateClose)
 				.fenceGateOpenSound(fenceGateOpen)
 				.register(botaniaRL(name), setType);

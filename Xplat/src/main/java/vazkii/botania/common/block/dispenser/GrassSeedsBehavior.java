@@ -9,9 +9,11 @@
 
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -20,21 +22,27 @@ import vazkii.botania.common.item.GrassSeedsItem;
 import vazkii.botania.network.clientbound.GrassSeedsEffectPacket;
 import vazkii.botania.xplat.XplatAbstractions;
 
-public class GrassSeedsBehavior extends OptionalDispenseItemBehavior {
+public class GrassSeedsBehavior implements DispenseBehavior {
+	public static final MapCodec<GrassSeedsBehavior> MAP_CODEC = MapCodec.unit(new GrassSeedsBehavior());
+
 	@Override
-	public ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		if (stack.getItem() instanceof GrassSeedsItem seedsItem) {
 			ServerLevel world = source.level();
 			BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
 
-			setSuccess(seedsItem.applySeeds(world, pos, stack).consumesAction());
-
-			if (isSuccess()) {
+			if (seedsItem.applySeeds(world, pos, stack).consumesAction()) {
 				XplatAbstractions.INSTANCE.sendToNear(world, pos,
 						new GrassSeedsEffectPacket(pos, seedsItem.getColor()));
-				return stack;
+				return DispenseResult.success(stack);
 			}
 		}
-		return super.execute(source, stack);
+		// the next behavior in the list drops the item
+		return DispenseResult.failure();
+	}
+
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 }

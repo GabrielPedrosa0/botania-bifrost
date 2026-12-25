@@ -8,10 +8,12 @@
  */
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
@@ -25,11 +27,11 @@ import vazkii.botania.common.entity.ManaPoolMinecartEntity;
 import vazkii.botania.xplat.XplatAbstractions;
 
 // [VanillaCopy] MinecartItem.DISPENSE_ITEM_BEHAVIOR
-public class ManaPoolMinecartBehavior extends DefaultDispenseItemBehavior {
-	private final DefaultDispenseItemBehavior behaviourDefaultDispenseItem = new DefaultDispenseItemBehavior();
+public class ManaPoolMinecartBehavior implements DispenseBehavior {
+	public static final MapCodec<ManaPoolMinecartBehavior> MAP_CODEC = MapCodec.unit(new ManaPoolMinecartBehavior());
 
 	@Override
-	public ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		Direction direction = source.state().getValue(DispenserBlock.FACING);
 		ServerLevel level = source.level();
 		Vec3 center = source.center();
@@ -48,7 +50,8 @@ public class ManaPoolMinecartBehavior extends DefaultDispenseItemBehavior {
 			}
 		} else {
 			if (!blockState.isAir() || !level.getBlockState(blockPos.below()).is(BlockTags.RAILS)) {
-				return this.behaviourDefaultDispenseItem.dispense(source, stack);
+				// the next behavior in the list drops the item
+				return DispenseResult.failure();
 			}
 
 			BlockState blockStateBelow = level.getBlockState(blockPos.below());
@@ -65,12 +68,16 @@ public class ManaPoolMinecartBehavior extends DefaultDispenseItemBehavior {
 		);
 		level.addFreshEntity(minecartEntity);
 		stack.shrink(1);
-		return stack;
+		return DispenseResult.success(stack);
 	}
 
 	@Override
-	protected void playSound(BlockSource source) {
+	public void playSuccessSound(BlockSource source) {
 		source.level().levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.pos(), 0);
 	}
 
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
 }

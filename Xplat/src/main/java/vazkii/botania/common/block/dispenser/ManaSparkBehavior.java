@@ -8,27 +8,35 @@
  */
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 
 import vazkii.botania.common.item.ManaSparkItem;
 
-public class ManaSparkBehavior extends OptionalDispenseItemBehavior {
+public class ManaSparkBehavior implements DispenseBehavior {
+	public static final MapCodec<ManaSparkBehavior> MAP_CODEC = MapCodec.unit(new ManaSparkBehavior());
+
 
 	@Override
-	protected ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		Level world = source.level();
 		Direction facing = source.state().getValue(DispenserBlock.FACING);
 		BlockPos pos = source.pos().relative(facing);
 
-		setSuccess(ManaSparkItem.attachSpark(world, pos, stack, ItemStack.EMPTY));
-
-		return stack;
+		return ManaSparkItem.attachSpark(world, pos, stack, ItemStack.EMPTY)
+				? DispenseResult.success(stack)
+				: DispenseResult.stoppingFailure();
 	}
 
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
 }

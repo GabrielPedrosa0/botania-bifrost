@@ -8,10 +8,12 @@
  */
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
@@ -21,9 +23,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class CocoaBeansBehavior extends OptionalDispenseItemBehavior {
+public class CocoaBeansBehavior implements DispenseBehavior {
+	public static final MapCodec<CocoaBeansBehavior> MAP_CODEC = MapCodec.unit(new CocoaBeansBehavior());
+
 	@Override
-	public ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		Block block = Blocks.COCOA;
 		Direction facing = source.state().getValue(DispenserBlock.FACING);
 		BlockPos pos = source.pos().relative(facing);
@@ -33,10 +37,14 @@ public class CocoaBeansBehavior extends OptionalDispenseItemBehavior {
 		if (cocoa != null && world.isEmptyBlock(pos)) {
 			world.setBlockAndUpdate(pos, cocoa);
 			stack.shrink(1);
-			return stack;
+			return DispenseResult.success(stack);
 		}
 
-		return stack;
+		return DispenseResult.stoppingFailure();
 	}
 
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
 }

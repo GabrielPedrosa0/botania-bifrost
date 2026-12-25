@@ -9,11 +9,9 @@
 
 package vazkii.botania.mixin;
 
-import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 
 import org.spongepowered.asm.mixin.Final;
@@ -29,7 +27,7 @@ import vazkii.botania.common.world.SkyblockChunkGenerator;
  * Based on code from CarpetSkyAdditions. Ensures terrain-sensitive structures generate where they should.
  */
 @Mixin(PlacementContext.class)
-public class PlacementContextMixin extends WorldGenerationContext {
+public class PlacementContextMixin {
 	@Shadow
 	@Final
 	private ChunkGenerator generator;
@@ -37,10 +35,6 @@ public class PlacementContextMixin extends WorldGenerationContext {
 	@Shadow
 	@Final
 	private WorldGenLevel level;
-
-	public PlacementContextMixin(ChunkGenerator generator, LevelHeightAccessor levelHeightAccessor) {
-		super(generator, levelHeightAccessor);
-	}
 
 	/**
 	 * For Garden of Glass, use generation heightmap instead of empty actual heightmap to place features/structures.

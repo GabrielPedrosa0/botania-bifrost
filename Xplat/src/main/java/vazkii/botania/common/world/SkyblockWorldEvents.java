@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
@@ -81,9 +80,8 @@ public final class SkyblockWorldEvents {
 				BlockState state = world.getBlockState(hit.getBlockPos());
 
 				if (state.is(BotaniaTags.Blocks.GOG_PEBBLE_SOURCES)) {
-					SoundType st = state.getSoundType();
-					SoundEvent sound = st.getBreakSound();
-					player.playSound(sound, st.getVolume() * 0.4F, st.getPitch() + (float) (Math.random() * 0.2 - 0.1));
+					BlockSoundSet st = state.getSounds(world);
+					st.breakSound().ifPresent(sound -> player.playSound(sound.value(), st.volume() * 0.4F, st.pitch() + (float) (Math.random() * 0.2 - 0.1)));
 
 					if (world.isClientSide()) {
 						player.swing(hand, SwingAnimation.DEFAULT, false);

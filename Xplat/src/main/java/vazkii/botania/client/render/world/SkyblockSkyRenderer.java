@@ -23,8 +23,9 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
@@ -172,7 +173,7 @@ public class SkyblockSkyRenderer {
 
 	private static void drawQuads(RenderPass renderPass, String label, RenderPipeline pipeline, Identifier texture,
 			GpuBufferSlice vertices, int vertexCount, Matrix4f modelView, Vector4f color) {
-		AbstractTexture tex = Minecraft.getInstance().getTextureManager().getTexture(texture);
+		TextureHandle tex = Minecraft.getInstance().getTextureManager().getTexture(texture);
 		RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
 		int indexCount = vertexCount / 4 * 6;
 		GpuBufferSlice transform = RenderSystem.getDynamicUniforms().writeTransform(modelView, color);
@@ -253,7 +254,7 @@ public class SkyblockSkyRenderer {
 
 			// ring p was built by prepare with this ring's speed and fuzz
 			GpuBufferSlice ring = rayBuffer.slice((long) p * RING_VERTICES * VERTEX_SIZE, (long) RING_VERTICES * VERTEX_SIZE);
-			drawQuads(renderPass, "Botania sky rays", RenderPipelines.CELESTIAL, textureSkybox, ring, RING_VERTICES, modelView(ms), rayColor);
+			drawQuads(renderPass, "Botania sky rays", RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.CELESTIAL)), textureSkybox, ring, RING_VERTICES, modelView(ms), rayColor);
 
 			switch (p) {
 				case 0 -> {
@@ -322,7 +323,7 @@ public class SkyblockSkyRenderer {
 		ms.rotateDegrees(axis, degrees);
 		GpuBufferSlice transform = RenderSystem.getDynamicUniforms().writeTransform(modelView(ms), color);
 		renderPass.pushDebugGroup(() -> "Botania stars");
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.STARS));
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.STARS))));
 		RenderSystem.bindDefaultUniforms(renderPass);
 		renderPass.setUniform("DynamicTransforms", transform);
 		renderPass.setVertexBuffer(0, starBuffer.slice());

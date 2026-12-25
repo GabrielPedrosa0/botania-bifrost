@@ -9,27 +9,34 @@
 
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 
-import org.jetbrains.annotations.NotNull;
-
 import vazkii.botania.api.block.PhantomInkableBlock;
 
-public class PhantomInkBehavior extends OptionalDispenseItemBehavior {
-	@NotNull
+public class PhantomInkBehavior implements DispenseBehavior {
+	public static final MapCodec<PhantomInkBehavior> MAP_CODEC = MapCodec.unit(new PhantomInkBehavior());
+
 	@Override
-	protected ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		Level world = source.level();
 		Direction facing = source.state().getValue(DispenserBlock.FACING);
 		BlockPos pos = source.pos().relative(facing);
 		PhantomInkableBlock inkable = PhantomInkableBlock.LOOKUP.find(world, pos);
-		setSuccess(inkable != null && inkable.onPhantomInked(null, stack, facing.getOpposite()));
-		return stack;
+		return (inkable != null && inkable.onPhantomInked(null, stack, facing.getOpposite()))
+				? DispenseResult.success(stack)
+				: DispenseResult.stoppingFailure();
+	}
+
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 }

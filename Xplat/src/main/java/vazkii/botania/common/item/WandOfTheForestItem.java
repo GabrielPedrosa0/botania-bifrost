@@ -131,7 +131,8 @@ public class WandOfTheForestItem extends Item implements CustomCreativeTabConten
 			if (newState != null) {
 				if (newState != state) {
 					world.setBlockAndUpdate(pos, newState);
-					world.playSound(player, pos, newState.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1F, 1F);
+					newState.getSounds(world).placeSound()
+							.ifPresent(sound -> world.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1F, 1F));
 				}
 				return InteractionResult.SUCCESS;
 			}

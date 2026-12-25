@@ -8,16 +8,22 @@
  */
 package vazkii.botania.common.block.dispenser;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
 
-public class SeedsBehavior extends OptionalDispenseItemBehavior {
+public class SeedsBehavior implements DispenseBehavior {
+	public static final MapCodec<SeedsBehavior> MAP_CODEC = BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block")
+			.xmap(SeedsBehavior::new, behavior -> behavior.block);
+
 	private final Block block;
 
 	public SeedsBehavior(Block block) {
@@ -25,19 +31,22 @@ public class SeedsBehavior extends OptionalDispenseItemBehavior {
 	}
 
 	@Override
-	public ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		Direction facing = source.state().getValue(DispenserBlock.FACING);
 		BlockPos pos = source.pos().relative(facing);
 		Level world = source.level();
 
-		setSuccess(false);
 		if (world.isEmptyBlock(pos) && block.defaultBlockState().canSurvive(world, pos)) {
 			world.setBlockAndUpdate(pos, block.defaultBlockState());
 			stack.shrink(1);
-			setSuccess(true);
+			return DispenseResult.success(stack);
 		}
 
-		return stack;
+		return DispenseResult.stoppingFailure();
 	}
 
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
 }
