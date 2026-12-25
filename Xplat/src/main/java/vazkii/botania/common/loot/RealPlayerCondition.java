@@ -8,7 +8,6 @@
  */
 package vazkii.botania.common.loot;
 
-import org.jetbrains.annotations.Nullable;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 
@@ -41,14 +40,7 @@ public class RealPlayerCondition implements LootItemCondition.ContextUser {
 	}
 
 	@Override
-	public void validate(ValidationContext context) {
-		validateContextUsage(context);
-	}
-
-	@Override
-	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
-		return null; // depends on the situation
-	}
+	public void validate(ValidationContext context) {}
 
 	@Override
 	public MapCodec<? extends LootItemCondition.ContextUser> codec() {
