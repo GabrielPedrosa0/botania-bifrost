@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0-alpha.1 (Minecraft 26.4, Fabric only, not released)
+
+GabrielPedrosa0's port of Botania Bifrost 1.0.0-beta.4 to Minecraft 26.4.
+
+- Needs the unofficial 26.4 port of Patchouli on the client and the server.
+- Dispenser behaviors of Botania's items are data now (`data/botania/dispense_behavior`), as in vanilla 26.4.
+- The sky no longer has its own horizon height in Garden of Glass worlds: 26.4 removed the setting it used.
+- No NeoForge version.
+
+The entries below are from gabmaybelle's 26.3 port.
+
 Botania Bifrost is an unofficial port of Botania by Vazkii and the Botania contributors to Minecraft 26.3.
 
 ## 1.0.0-beta.4

@@ -65,7 +65,3 @@ jobs:
         path: |
           Fabric/build/libs/*.jar
           ~/.m2/repository/vazkii/patchouli/patchouli-fabric/**/*.jar
-    # PORT-26.4: prints Minecraft signatures the port needs; to be removed before a release
-    - name: Probe signatures
-      if: always()
-      run: bash scripts/probe.sh

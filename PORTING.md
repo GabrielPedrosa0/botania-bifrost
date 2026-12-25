@@ -1,5 +1,8 @@
 # Botania Bifrost: porting Botania to Minecraft 26.3 (Fabric + NeoForge)
 
+> The `26.4` branch of this fork moves the port to Minecraft 26.4 (Fabric only). Places that changed are marked
+> `PORT-26.4` in the code. The rest of this document is gabmaybelle's log of the 26.3 port.
+
 Botania Bifrost is an unofficial port of Botania by Vazkii and the Botania contributors. Public on GitHub, built from the official `1.21.1-porting` branch.
 
 This file is the working plan and log. Claude Code should read it at the start of every session and update the log at the end.

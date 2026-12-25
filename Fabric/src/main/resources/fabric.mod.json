@@ -15,9 +15,11 @@
     "Falkory220",
     "Wormbo"
   ],
+  "contributors": [
+    "gabmaybelle (unofficial 26.3 port)",
+    "GabrielPedrosa0 (unofficial 26.4 port)"
+  ],
   "contact": {
-    "irc": "ircs://irc.esper.net:6697/#vazkii",
-    "email": "~williewillus/violet-moon@lists.sr.ht",
     "homepage": "${website_url}",
     "sources": "${sources_url}",
     "issues": "${issues_url}"
