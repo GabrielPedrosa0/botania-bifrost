@@ -44,7 +44,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -186,7 +186,7 @@ public interface XplatAbstractions {
 			boolean canOpenByWindCharge,
 			boolean canButtonBeActivatedByArrows,
 			BlockSetType.PressurePlateSensitivity pressurePlateSensitivity,
-			SoundType soundType,
+			ResourceKey<BlockSoundSet> soundType,
 			SoundEvent doorClose,
 			SoundEvent doorOpen,
 			SoundEvent trapdoorClose,
@@ -196,7 +196,7 @@ public interface XplatAbstractions {
 			SoundEvent buttonClickOff,
 			SoundEvent buttonClickOn);
 
-	WoodType registerWoodType(String name, BlockSetType setType, SoundType soundType, SoundType hangingSignSoundType, SoundEvent fenceGateClose, SoundEvent fenceGateOpen);
+	WoodType registerWoodType(String name, BlockSetType setType, ResourceKey<BlockSoundSet> soundType, ResourceKey<BlockSoundSet> hangingSignSoundType, SoundEvent fenceGateClose, SoundEvent fenceGateOpen);
 
 	// (hopefully temporary) workaround for NeoForge changing RecipeOutput::accept signature
 	RecipeOutput createRecipeOutput(RecipeAcceptor recipeAcceptor, Supplier<Advancement.Builder> advancementBuilder, BootstrapContextAccess lookups);

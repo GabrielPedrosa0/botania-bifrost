@@ -13,7 +13,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 
 import net.minecraft.client.Minecraft;
@@ -147,14 +147,14 @@ public final class RenderHelper {
 	}
 
 	static {
-		STAR = makeLayer("star", RenderSetup.builder(CoreShaders.STAR).createRenderSetup());
+		STAR = makeLayer("star", RenderSetup.nonOitBuilder(CoreShaders.STAR).createRenderSetup());
 
-		RECTANGLE = makeLayer("rectangle_highlight", RenderSetup.builder(CoreShaders.POSITION_COLOR_TRANSLUCENT).sortOnUpload().createRenderSetup());
-		CIRCLE = makeLayer("circle_highlight", RenderSetup.builder(CoreShaders.POSITION_COLOR_TRANSLUCENT_TRIANGLES).createRenderSetup());
+		RECTANGLE = makeLayer("rectangle_highlight", RenderSetup.nonOitBuilder(CoreShaders.POSITION_COLOR_TRANSLUCENT).sortOnUpload().createRenderSetup());
+		CIRCLE = makeLayer("circle_highlight", RenderSetup.nonOitBuilder(CoreShaders.POSITION_COLOR_TRANSLUCENT_TRIANGLES).createRenderSetup());
 
-		RED_STRING = makeLayer("red_string", RenderSetup.builder(RenderPipelines.LINES)
+		RED_STRING = makeLayer("red_string", RenderSetup.nonOitBuilder(RenderPipelines.LINES)
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup());
-		LINES_NO_DEPTH = makeLayer("lines_no_depth", RenderSetup.builder(CoreShaders.LINES_NO_DEPTH)
+		LINES_NO_DEPTH = makeLayer("lines_no_depth", RenderSetup.nonOitBuilder(CoreShaders.LINES_NO_DEPTH)
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup());
 		LINE_1_NO_DEPTH = LINES_NO_DEPTH;
 		LINE_4_NO_DEPTH = LINES_NO_DEPTH;
@@ -168,13 +168,13 @@ public final class RenderHelper {
 		TERRA_PLATE = makeLayer("terrestrial_agglomeration_plate_rune", blockAtlas(CoreShaders.terraPlate()).useLightmap().createRenderSetup());
 		ENCHANTER = makeLayer("mana_enchanter_rune", blockAtlas(CoreShaders.enchanter()).useLightmap().createRenderSetup());
 
-		BABYLON_ICON = makeLayer("babylon", RenderSetup.builder(CoreShaders.halo())
+		BABYLON_ICON = makeLayer("babylon", RenderSetup.nonOitBuilder(CoreShaders.halo())
 				.withTexture("Sampler0", Identifier.parse(ResourcesLib.MISC_BABYLON)).createRenderSetup());
-		HALO = makeLayer("halo", RenderSetup.builder(CoreShaders.halo())
+		HALO = makeLayer("halo", RenderSetup.nonOitBuilder(CoreShaders.halo())
 				.withTexture("Sampler0", FlugelTiaraItem.textureHalo).createRenderSetup());
 
 		// [VanillaCopy] End portal, with own shader
-		STARFIELD = makeLayer("starfield_creator", RenderSetup.builder(CoreShaders.starfield())
+		STARFIELD = makeLayer("starfield_creator", RenderSetup.nonOitBuilder(CoreShaders.starfield())
 				.withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
 				.withTexture("Sampler1", AbstractEndPortalRenderer.END_PORTAL_LOCATION)
 				.createRenderSetup());
@@ -187,11 +187,11 @@ public final class RenderHelper {
 	private RenderHelper() {}
 
 	private static RenderSetup.RenderSetupBuilder blockAtlas(RenderPipeline pipeline) {
-		return RenderSetup.builder(pipeline).withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS);
+		return RenderSetup.nonOitBuilder(pipeline).withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS);
 	}
 
 	private static RenderType getPylonGlow(String name, Identifier texture) {
-		return makeLayer(name, RenderSetup.builder(CoreShaders.pylon())
+		return makeLayer(name, RenderSetup.nonOitBuilder(CoreShaders.pylon())
 				.withTexture("Sampler0", texture)
 				.useLightmap()
 				.useOverlay()
@@ -199,7 +199,7 @@ public final class RenderHelper {
 	}
 
 	private static final Function<Identifier, RenderType> HALO_LAYER = Util.memoize(texture -> makeLayer("assembly_halo",
-			RenderSetup.builder(CoreShaders.POSITION_TEX_COLOR)
+			RenderSetup.nonOitBuilder(CoreShaders.POSITION_TEX_COLOR)
 					// the old texture state blurred the halo (linear filtering)
 					.withTexture("Sampler0", texture, () -> RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
 					.sortOnUpload()
@@ -211,7 +211,7 @@ public final class RenderHelper {
 
 	// [VanillaCopy] entity_translucent, with own shader
 	private static final Function<Identifier, RenderType> GAIA_NOISE_LAYER = Util.memoize(texture -> makeLayer("gaia_noise",
-			RenderSetup.builder(CoreShaders.gaiaNoise())
+			RenderSetup.nonOitBuilder(CoreShaders.gaiaNoise())
 					.withTexture("Sampler0", texture)
 					.useLightmap()
 					.useOverlay()

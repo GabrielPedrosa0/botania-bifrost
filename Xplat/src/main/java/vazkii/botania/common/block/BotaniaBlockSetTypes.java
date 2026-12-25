@@ -10,7 +10,8 @@
 package vazkii.botania.common.block;
 
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
@@ -46,7 +47,7 @@ public class BotaniaBlockSetTypes {
 				true,
 				true,
 				BlockSetType.PressurePlateSensitivity.EVERYTHING,
-				SoundType.WOOD,
+				BlockSoundSets.WOOD,
 				SoundEvents.WOODEN_DOOR_CLOSE,
 				SoundEvents.WOODEN_DOOR_OPEN,
 				SoundEvents.WOODEN_TRAPDOOR_CLOSE,
@@ -64,7 +65,7 @@ public class BotaniaBlockSetTypes {
 				true,
 				false,
 				BlockSetType.PressurePlateSensitivity.MOBS,
-				SoundType.STONE,
+				BlockSoundSets.STONE,
 				SoundEvents.IRON_DOOR_CLOSE,
 				SoundEvents.IRON_DOOR_OPEN,
 				SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -76,6 +77,6 @@ public class BotaniaBlockSetTypes {
 	}
 
 	private static WoodType registerWoodType(String name, BlockSetType blockSetType) {
-		return XplatAbstractions.instance().registerWoodType(name, blockSetType, SoundType.WOOD, SoundType.HANGING_SIGN, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
+		return XplatAbstractions.instance().registerWoodType(name, blockSetType, BlockSoundSets.WOOD, BlockSoundSets.HANGING_SIGN, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
 	}
 }

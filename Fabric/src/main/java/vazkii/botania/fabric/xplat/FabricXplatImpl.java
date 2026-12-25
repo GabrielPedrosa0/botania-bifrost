@@ -78,7 +78,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -593,7 +593,7 @@ public class FabricXplatImpl implements XplatAbstractions {
 			boolean canOpenByWindCharge,
 			boolean canButtonBeActivatedByArrows,
 			BlockSetType.PressurePlateSensitivity pressurePlateSensitivity,
-			SoundType soundType,
+			ResourceKey<BlockSoundSet> soundType,
 			SoundEvent doorClose,
 			SoundEvent doorOpen,
 			SoundEvent trapdoorClose,
@@ -620,7 +620,7 @@ public class FabricXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public WoodType registerWoodType(String name, BlockSetType setType, SoundType soundType, SoundType hangingSignSoundType, SoundEvent fenceGateClose, SoundEvent fenceGateOpen) {
+	public WoodType registerWoodType(String name, BlockSetType setType, ResourceKey<BlockSoundSet> soundType, ResourceKey<BlockSoundSet> hangingSignSoundType, SoundEvent fenceGateClose, SoundEvent fenceGateOpen) {
 		return WoodTypeBuilder.copyOf(WoodType.OAK)
 				.soundType(soundType)
 				.hangingSignSoundType(hangingSignSoundType)
