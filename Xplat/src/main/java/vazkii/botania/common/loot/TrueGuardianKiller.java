@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.loot;
 
+import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.entity.Entity;
@@ -28,6 +29,11 @@ public class TrueGuardianKiller implements LootItemCondition {
 		Entity victim = context.getOptional(LootContextParams.THIS_ENTITY);
 		return victim instanceof GaiaGuardianEntity gg
 				&& context.getOptional(LootContextParams.ATTACKING_ENTITY) == gg.trueKiller;
+	}
+
+	@Override
+	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+		return null; // depends on the situation
 	}
 
 	@Override

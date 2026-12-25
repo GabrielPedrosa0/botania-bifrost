@@ -38,7 +38,7 @@ public abstract class BotaniaWaterloggedBlock extends BotaniaBlock implements Si
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
 	}
 
 	@Override

@@ -8,7 +8,7 @@
  */
 package vazkii.botania.api.block;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
@@ -30,14 +30,14 @@ public class FloatingFlowerImpl implements FloatingFlower {
 	}
 
 	@Override
-	public Tag writeNBT(HolderLookup.Provider registries) {
+	public Tag writeNBT(HolderGetter.Provider registries) {
 		CompoundTag ret = new CompoundTag();
 		ret.putString("islandType", BotaniaAPI.instance().getIslandTypeRegistry().getKey(type).toString());
 		return ret;
 	}
 
 	@Override
-	public void readNBT(CompoundTag nbt, HolderLookup.Provider registries) {
+	public void readNBT(CompoundTag nbt, HolderGetter.Provider registries) {
 		Identifier islandTypeId = Identifier.tryParse(nbt.getStringOr("islandType", ""));
 		if (islandTypeId != null) {
 			setIslandType(BotaniaAPI.instance().getIslandTypeRegistry().getValue(islandTypeId));

@@ -16,6 +16,7 @@ import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.resources.Identifier;
 
@@ -243,6 +244,8 @@ public class CoreShaders {
 			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 			.build();
 
+	private static final GuiPipeline GAIA_BOSS_BAR_GUI = GuiPipeline.of(() -> GAIA_BOSS_BAR);
+
 	/**
 	 * Vanilla's celestial pipeline (textured quads in the sky pass, no fog) with ordinary translucent blending: the
 	 * Garden of Glass planets and rainbow. The additive one (rays) is {@code RenderPipelines.CELESTIAL} itself.
@@ -307,8 +310,8 @@ public class CoreShaders {
 	}
 
 	/** The boss bar shader, or null when the shaders are off (the bar is then drawn plainly). */
-	public static RenderPipeline gaiaBossBar() {
-		return useShaders() ? GAIA_BOSS_BAR : null;
+	public static GuiPipeline gaiaBossBar() {
+		return useShaders() ? GAIA_BOSS_BAR_GUI : null;
 	}
 
 	/** The starfield does not respect the option: like the end portal, the effect is the shader. */

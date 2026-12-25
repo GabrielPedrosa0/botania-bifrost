@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "botania:block/shapes/cube_top",
   "textures": {
     "side": "botania:block/smokey_quartz_block_side",
     "top": "botania:block/smokey_quartz_block_top"

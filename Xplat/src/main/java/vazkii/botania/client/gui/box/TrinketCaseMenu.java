@@ -43,7 +43,7 @@ public class TrinketCaseMenu extends AbstractContainerMenu implements BotaniaMen
 		for (i = 0; i < 4; ++i) {
 			for (j = 0; j < 6; ++j) {
 				int k = j + i * 6;
-				addSlot(new Slot(baubleBoxInv, k, 62 + j * 18, 8 + i * 18) {
+				addSlot(new Slot(baubleBoxInv, k, 62 + j * 18, 8 + i * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return EquipmentHandler.instance.isAccessory(stack);
@@ -54,7 +54,7 @@ public class TrinketCaseMenu extends AbstractContainerMenu implements BotaniaMen
 
 		for (i = 0; i < 3; ++i) {
 			for (j = 0; j < 9; ++j) {
-				addSlot(new Slot(playerInv, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				addSlot(new Slot(playerInv, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
@@ -62,7 +62,7 @@ public class TrinketCaseMenu extends AbstractContainerMenu implements BotaniaMen
 			if (playerInv.getItem(i) == trinketCase) {
 				addSlot(new SlotLocked(playerInv, i, 8 + i * 18, 142));
 			} else {
-				addSlot(new Slot(playerInv, i, 8 + i * 18, 142));
+				addSlot(new Slot(playerInv, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
 			}
 		}
 

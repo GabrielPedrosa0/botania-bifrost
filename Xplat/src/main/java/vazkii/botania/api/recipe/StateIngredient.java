@@ -8,6 +8,7 @@
  */
 package vazkii.botania.api.recipe;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -56,7 +57,7 @@ public interface StateIngredient extends Predicate<BlockState> {
 	private static Item getRecipeItemForBlock(Block block) {
 		Item item = block.asItem();
 		if (item == Items.AIR && block instanceof LiquidBlock liquidBlock) {
-			return ((LiquidBlockAccessor) liquidBlock).botania_getFluid().getBucket();
+			return BuiltInRegistries.ITEM.getValueOrThrow(((LiquidBlockAccessor) liquidBlock).botania_getFluid().getBucket());
 		}
 		return item;
 	}

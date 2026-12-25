@@ -11,7 +11,7 @@ package vazkii.botania.common.item.equipment.tool;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
@@ -47,8 +47,8 @@ public class VitreousPickaxeItem extends ManasteelPickaxeItem implements Special
 	 * PORT-26.3: the mining rules that used to override {@code Tier#createToolProperties} on the VITREOUS tier;
 	 * BotaniaItems puts this on the item after the standard pickaxe properties.
 	 */
-	public static Tool createTool() {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+	public static Tool createTool(HolderGetter.Provider registries) {
+		HolderGetter<Block> blocks = registries.lookupOrThrow(Registries.BLOCK);
 		return new Tool(
 				List.of(
 						// always correct tool for silktouched blocks, relevant e.g. for copper bulb

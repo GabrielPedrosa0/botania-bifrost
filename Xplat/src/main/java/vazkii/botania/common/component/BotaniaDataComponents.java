@@ -288,7 +288,7 @@ public class BotaniaDataComponents {
 			builder -> builder.networkSynchronized(ByteBufCodecs.FLOAT));
 	public static final DataComponentType<Vec3> OLD_POS = make(LibComponentNames.OLD_POS,
 			// TODO: must be double precision to work further from origin, but does client need it at all?
-			builder -> builder.networkSynchronized(ByteBufCodecs.fromCodec(Vec3.CODEC)));
+			builder -> builder.networkSynchronized(Vec3.STREAM_CODEC));
 
 	// spark augments
 	public static final DataComponentType<Identifier> AUGMENT_ICON = make(LibComponentNames.AUGMENT_ICON,

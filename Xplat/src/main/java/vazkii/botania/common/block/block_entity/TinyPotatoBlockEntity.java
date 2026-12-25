@@ -13,7 +13,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrays;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -249,7 +249,7 @@ public class TinyPotatoBlockEntity extends ExposedSimpleInventoryBlockEntity imp
 					if (isTinyPotatoBirthday()) {
 						FireworkExplosion explosion = new FireworkExplosion(
 								FireworkExplosion.Shape.LARGE_BALL,
-								IntList.of(cakeColor.getFireworkColor(),
+								IntList.of(FireworkExplosion.DEFAULT_COLOR_TINTS.pick(cakeColor),
 										0xD260A5, 0xE4AFCD, 0xFEFEFE, 0x57CEF8),
 								IntList.of(), true, true
 						);
@@ -301,7 +301,7 @@ public class TinyPotatoBlockEntity extends ExposedSimpleInventoryBlockEntity imp
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		if (name != null) {
 			tag.store(TAG_NAME, ComponentSerialization.CODEC, name);

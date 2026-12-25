@@ -16,7 +16,7 @@ import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.ClickEvent;
@@ -396,7 +396,7 @@ public class AlfheimPortalBlockEntity extends BlockEntity implements Wandable {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		NbtHelper.putVarInt(tag, TAG_TICKS_OPEN, ticksOpen);
 		return tag;

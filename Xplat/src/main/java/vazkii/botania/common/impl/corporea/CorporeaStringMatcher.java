@@ -8,7 +8,7 @@
  */
 package vazkii.botania.common.impl.corporea;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -60,13 +60,13 @@ public class CorporeaStringMatcher implements CorporeaRequestMatcher {
 				|| name.endsWith("y") && matchGlob(name.substring(0, name.length() - 1) + "ies");
 	}
 
-	public static CorporeaStringMatcher createFromNBT(CompoundTag tag, HolderLookup.Provider registries) {
+	public static CorporeaStringMatcher createFromNBT(CompoundTag tag, HolderGetter.Provider registries) {
 		String expression = tag.getStringOr(TAG_REQUEST_CONTENTS, "");
 		return new CorporeaStringMatcher(expression);
 	}
 
 	@Override
-	public void writeToNBT(CompoundTag tag, HolderLookup.Provider registries) {
+	public void writeToNBT(CompoundTag tag, HolderGetter.Provider registries) {
 		tag.putString(TAG_REQUEST_CONTENTS, toString());
 	}
 

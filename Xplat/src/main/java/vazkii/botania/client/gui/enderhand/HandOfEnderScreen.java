@@ -29,8 +29,8 @@ public class HandOfEnderScreen extends AbstractContainerScreen<HandOfEnderMenu> 
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		int xo = (this.width - this.imageWidth) / 2;
 		int yo = (this.height - this.imageHeight) / 2;
 		guiGraphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, xo, yo, 0, 0, this.imageWidth, CONTAINER_ROWS * 18 + 17, 256, 256);

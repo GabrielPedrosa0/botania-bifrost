@@ -235,7 +235,7 @@ public final class RenderHelper {
 
 	/** Packs the Gaia noise amounts into a tint colour for {@link #getGaiaNoiseDynamicLayer}. */
 	public static int gaiaNoiseTint(float disfiguration, float grainIntensity) {
-		return ARGB.colorFromFloat(Mth.clamp(grainIntensity, 0F, 1F), Mth.clamp(disfiguration / 0.1F, 0F, 1F), 1F, 1F);
+		return ARGB.colorFromFloat(Math.clamp(grainIntensity, 0F, 1F), Math.clamp(disfiguration / 0.1F, 0F, 1F), 1F, 1F);
 	}
 
 	/** The default Gaia noise amounts, what the "constant" layer used to show. */
@@ -511,7 +511,7 @@ public final class RenderHelper {
 		}
 
 		@Override
-		public RenderPipeline pipeline() {
+		public GuiPipeline pipeline() {
 			return GuiPipeline.DEFAULT;
 		}
 

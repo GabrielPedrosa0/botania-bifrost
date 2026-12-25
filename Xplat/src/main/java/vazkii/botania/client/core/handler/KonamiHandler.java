@@ -10,6 +10,7 @@ package vazkii.botania.client.core.handler;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.minecraft.core.Holder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -50,7 +51,7 @@ public class KonamiHandler {
 			if (konamiTime == 0 && key == KONAMI_CODE[nextLetter]) {
 				nextLetter++;
 				if (nextLetter >= KONAMI_CODE.length) {
-					mc.getSoundManager().play(SimpleSoundInstance.forUI(BotaniaSounds.way, 1.0F));
+					mc.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(BotaniaSounds.way), 1.0F, 0.25F));
 					nextLetter = 0;
 					konamiTime = TOTAL_KONAMI_TIME;
 				}

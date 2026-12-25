@@ -178,10 +178,10 @@ public class SkyblockSkyRenderer {
 		int indexCount = vertexCount / 4 * 6;
 		GpuBufferSlice transform = RenderSystem.getDynamicUniforms().writeTransform(modelView, color);
 		renderPass.pushDebugGroup(() -> label);
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, renderPass.activeSubpass()));
 		RenderSystem.bindDefaultUniforms(renderPass);
 		renderPass.setUniform("DynamicTransforms", transform);
-		renderPass.setUniform("Sampler0", tex.getTextureView(), tex.getSampler());
+		renderPass.setUniform("Sampler0", tex.textureView(), tex.sampler());
 		renderPass.setVertexBuffer(0, vertices);
 		renderPass.setIndexBuffer(indices.getBuffer(indexCount), indices.type());
 		renderPass.drawIndexed(indexCount, 1, 0, 0, 0);
@@ -323,7 +323,7 @@ public class SkyblockSkyRenderer {
 		ms.rotateDegrees(axis, degrees);
 		GpuBufferSlice transform = RenderSystem.getDynamicUniforms().writeTransform(modelView(ms), color);
 		renderPass.pushDebugGroup(() -> "Botania stars");
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.STARS))));
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.STARS)), renderPass.activeSubpass()));
 		RenderSystem.bindDefaultUniforms(renderPass);
 		renderPass.setUniform("DynamicTransforms", transform);
 		renderPass.setVertexBuffer(0, starBuffer.slice());

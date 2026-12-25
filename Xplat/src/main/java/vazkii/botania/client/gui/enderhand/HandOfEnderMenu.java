@@ -44,7 +44,7 @@ public class HandOfEnderMenu extends AbstractContainerMenu implements BotaniaMen
 		// ender chest inventory
 		for (int y = 0; y < NUM_ROWS; y++) {
 			for (int x = 0; x < SLOTS_PER_ROW; x++) {
-				this.addSlot(new Slot(container, x + y * 9, 8 + x * 18, 18 + y * 18));
+				this.addSlot(new Slot(container, x + y * 9, 8 + x * 18, 18 + y * 18, Slot.Section.CONTAINER));
 			}
 		}
 
@@ -52,7 +52,7 @@ public class HandOfEnderMenu extends AbstractContainerMenu implements BotaniaMen
 		int inventoryTop = (NUM_ROWS - 4) * 18;
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 9; x++) {
-				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 103 + y * 18 + inventoryTop));
+				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, 8 + x * 18, 103 + y * 18 + inventoryTop, Slot.Section.INVENTORY));
 			}
 		}
 
@@ -61,7 +61,7 @@ public class HandOfEnderMenu extends AbstractContainerMenu implements BotaniaMen
 			if (playerInventory.getItem(y) == enderHand) {
 				this.addSlot(new SlotLocked(playerInventory, y, 8 + y * 18, 161 + inventoryTop));
 			} else {
-				this.addSlot(new Slot(playerInventory, y, 8 + y * 18, 161 + inventoryTop));
+				this.addSlot(new Slot(playerInventory, y, 8 + y * 18, 161 + inventoryTop, Slot.Section.HOTBAR));
 			}
 		}
 	}

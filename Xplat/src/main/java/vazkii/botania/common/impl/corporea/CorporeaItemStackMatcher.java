@@ -8,7 +8,7 @@
  */
 package vazkii.botania.common.impl.corporea;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -33,12 +33,12 @@ public class CorporeaItemStackMatcher implements CorporeaRequestMatcher {
 		return !stack.isEmpty() && !match.isEmpty() && ItemStack.isSameItem(stack, match) && (!checkNBT || DataComponentHelper.matchTagAndManaFullness(stack, match));
 	}
 
-	public static CorporeaItemStackMatcher createFromNBT(CompoundTag tag, HolderLookup.Provider registries) {
+	public static CorporeaItemStackMatcher createFromNBT(CompoundTag tag, HolderGetter.Provider registries) {
 		return new CorporeaItemStackMatcher(tag.read(TAG_REQUEST_STACK, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY), tag.getBooleanOr(TAG_REQUEST_CHECK_NBT, false));
 	}
 
 	@Override
-	public void writeToNBT(CompoundTag tag, HolderLookup.Provider registries) {
+	public void writeToNBT(CompoundTag tag, HolderGetter.Provider registries) {
 		tag.store(TAG_REQUEST_STACK, ItemStack.CODEC, match);
 		tag.putBoolean(TAG_REQUEST_CHECK_NBT, checkNBT);
 	}

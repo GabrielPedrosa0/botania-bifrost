@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.common.helper.ColorHelper;
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.core.helper.RenderHelper;
 import vazkii.botania.common.block.block_entity.corporea.CorporeaCrystalCubeBlockEntity;
@@ -95,14 +96,14 @@ public class CorporeaCrystalCubeBlockEntityRenderer extends BotaniaBlockEntityRe
 			int color;
 			if (count <= 9_999) {
 				countStr = String.valueOf(count);
-				color = DyeColor.WHITE.getTextColor();
+				color = ColorHelper.getTextColor(DyeColor.WHITE);
 			} else {
 				if (count > 9_999_999) {
 					countStr = count / 1_000_000 + "M";
-					color = DyeColor.GREEN.getTextColor();
+					color = ColorHelper.getTextColor(DyeColor.GREEN);
 				} else {
 					countStr = count / 1_000 + "K";
-					color = DyeColor.YELLOW.getTextColor();
+					color = ColorHelper.getTextColor(DyeColor.YELLOW);
 				}
 			}
 			int alpha = 160;

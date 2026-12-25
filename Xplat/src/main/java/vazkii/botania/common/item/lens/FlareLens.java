@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.item.lens;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
@@ -53,7 +54,7 @@ public class FlareLens extends Lens {
 		} else {
 			DyeColor storedColor = LensItem.getLensColor(stack);
 			if (storedColor != null) {
-				color = storedColor.getTextureDiffuseColor();
+				color = CommonColors.TEXTURE_TINT_COLORS.pick(storedColor);
 			} else {
 				color = 0xFFFFFF;
 			}

@@ -80,14 +80,14 @@ public class BottledManaItem extends Item {
 			Player player = living instanceof Player ? (Player) living : null;
 			if (state.isAir() || state.canBeReplaced(Fluids.WATER)
 					|| state.getBlock() instanceof LiquidBlockContainer lbc
-							&& lbc.canPlaceLiquid(player, level, playerPos, state, Fluids.WATER)) {
+							&& lbc.canPlaceLiquid(player, level, playerPos, state, Fluids.WATER.getSource())) {
 				waterPos = playerPos;
 				replacedState = state;
 			} else {
 				BlockState aboveState = level.getBlockState(playerPos.above());
 				waterPos = (aboveState.isAir() || aboveState.canBeReplaced(Fluids.WATER)
 						|| aboveState.getBlock() instanceof LiquidBlockContainer lbc
-								&& lbc.canPlaceLiquid(player, level, playerPos.above(), aboveState, Fluids.WATER))
+								&& lbc.canPlaceLiquid(player, level, playerPos.above(), aboveState, Fluids.WATER.getSource()))
 										? playerPos.above()
 										: null;
 				replacedState = aboveState;
@@ -95,7 +95,7 @@ public class BottledManaItem extends Item {
 			if (waterPos != null) {
 				boolean placed;
 				if (replacedState.getBlock() instanceof LiquidBlockContainer lbc) {
-					placed = lbc.placeLiquid(level, waterPos, replacedState, Fluids.WATER.getSource(false));
+					placed = lbc.placeLiquid(level, waterPos, replacedState, Fluids.WATER.getSource());
 				} else {
 					if (replacedState.canBeReplaced(Fluids.WATER)) {
 						level.destroyBlock(waterPos, true);

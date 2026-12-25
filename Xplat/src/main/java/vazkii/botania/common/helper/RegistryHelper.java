@@ -32,11 +32,11 @@ public class RegistryHelper {
 	}
 
 	public static <T> HolderProxy<T> lazyHolderProxy(ResourceKey<Registry<T>> registryKey, Identifier id, Supplier<T> valueSupplier) {
-		return new HolderProxy<>(ResourceKey.create(registryKey, id), valueSupplier);
+		return new HolderProxy<T>(ResourceKey.create(registryKey, id), valueSupplier);
 	}
 
 	public static <T> HolderProxy<T> holderProxy(ResourceKey<Registry<T>> registryKey, Identifier id, T value) {
-		return new HolderProxy<>(ResourceKey.create(registryKey, id), value);
+		return new HolderProxy<T>(ResourceKey.create(registryKey, id), value);
 	}
 
 	public static class HolderProxy<T> extends Holder.Reference<T> {

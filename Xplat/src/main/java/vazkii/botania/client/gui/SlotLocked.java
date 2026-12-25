@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 public class SlotLocked extends Slot {
 
 	public SlotLocked(Container inv, int index, int xPos, int yPos) {
-		super(inv, index, xPos, yPos);
+		super(inv, index, xPos, yPos, Section.HOTBAR);
 	}
 
 	@Override

@@ -45,13 +45,35 @@ public final class ColorHelper {
 		return getWoolColor(i) != null;
 	}
 
+	// PORT-26.4: DyeColor#getTextColor moved into a client-only class; these are its values
+	public static int getTextColor(DyeColor color) {
+		return switch (color) {
+			case WHITE -> 0xFFFFFF;
+			case ORANGE -> 0xFF681F;
+			case MAGENTA -> 0xFF00FF;
+			case LIGHT_BLUE -> 0x9AC0CD;
+			case YELLOW -> 0xFFFF00;
+			case LIME -> 0xBFFF00;
+			case PINK -> 0xFF69B4;
+			case GRAY -> 0x808080;
+			case LIGHT_GRAY -> 0xD3D3D3;
+			case CYAN -> 0x00FFFF;
+			case PURPLE -> 0xA020F0;
+			case BLUE -> 0x0000FF;
+			case BROWN -> 0x8B4513;
+			case GREEN -> 0x00FF00;
+			case RED -> 0xFF0000;
+			case BLACK -> 0x000000;
+		};
+	}
+
 	public static int getColorLegibleOnGrayBackground(DyeColor color) {
 		return switch (color) {
 			case BLACK -> 0x808080;
 			case GRAY -> 0xA0A0A0;
 			case BLUE -> 0x6666FF;
 			case BROWN -> 0x8B6543;
-			default -> color.getTextColor();
+			default -> getTextColor(color);
 		};
 	}
 

@@ -10,7 +10,7 @@ package vazkii.botania.client.gui.box;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -21,27 +21,23 @@ import vazkii.botania.client.lib.ResourcesLib;
 public class TrinketCaseScreen extends AbstractContainerScreen<TrinketCaseMenu> {
 
 	private static final Identifier texture = Identifier.parse(ResourcesLib.GUI_BAUBLE_BOX);
-	private int mouseX;
-	private int mouseY;
 
 	public TrinketCaseScreen(TrinketCaseMenu container, Inventory playerInventory, Component title) {
 		super(container, playerInventory, title);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 		// No-op, there's no space for gui titles
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-		this.mouseX = mouseX;
-		this.mouseY = mouseY;
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
-		InventoryScreen.extractEntityInInventoryFollowsMouse(guiGraphics,
+		EntityPortraitWidget.extractEntityInInventoryFollowsMouse(guiGraphics,
 				leftPos + 8, topPos + 8, leftPos + 57, topPos + 78,
-				30, 0.0625F, this.mouseX, this.mouseY, minecraft.player);
+				30F, 0.0625F, minecraft.player);
 	}
 
 }

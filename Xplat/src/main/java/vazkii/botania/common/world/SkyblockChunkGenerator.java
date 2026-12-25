@@ -57,7 +57,7 @@ public class SkyblockChunkGenerator extends NoiseBasedChunkGenerator {
 	// PORT-26.3: noise, surface and carvers are one terrain step now
 	@Override
 	public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
-			StructureManager structureManager, BiomeManager biomeManager, WorldGenRegion region, Set<Holder<Biome>> biomes) {
+			StructureManager structureManager, WorldGenRegion region, Set<Holder<Biome>> biomes) {
 		return CompletableFuture.completedFuture(chunk);
 	}
 
@@ -73,10 +73,10 @@ public class SkyblockChunkGenerator extends NoiseBasedChunkGenerator {
 	 * (Based on code from CarpetSkyAdditions.)
 	 */
 	public int getBaseHeightInEquivalentNoiseWorld(int x, int z, Heightmap.Types heightmap, WorldGenLevel level) {
-		RandomState randomState = RandomState.create(
+		RandomState randomState = RandomState.createForGenerator(
 				level.registryAccess().lookupOrThrow(Registries.NOISE),
 				level.getSeed(),
-				generatorSettings().value());
-		return super.getBaseHeight(x, z, heightmap, level, randomState);
+				this, level);
+		return getFirstFreeHeight(x, z, heightmap, level, randomState);
 	}
 }

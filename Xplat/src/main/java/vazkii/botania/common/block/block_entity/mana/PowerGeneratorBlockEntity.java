@@ -9,7 +9,7 @@
 package vazkii.botania.common.block.block_entity.mana;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -93,7 +93,7 @@ public class PowerGeneratorBlockEntity extends BlockEntity implements ManaReceiv
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		NbtHelper.putVarInt(tag, TAG_ENERGY, energy);
 		return tag;

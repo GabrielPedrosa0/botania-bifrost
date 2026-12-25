@@ -9,6 +9,7 @@
 
 package vazkii.botania.network.clientbound;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.codec.StreamCodec;
@@ -42,7 +43,7 @@ public record PaintLensEffectPacket(BlockPos pos, DyeColor color) implements Cus
 
 	public static class Handler {
 		public static void handle(PaintLensEffectPacket packet, Player localPlayer) {
-			int color = packet.color().getTextureDiffuseColor();
+			int color = CommonColors.TEXTURE_TINT_COLORS.pick(packet.color());
 			float r = ARGB.red(color) / 255f;
 			float g = ARGB.green(color) / 255f;
 			float b = ARGB.blue(color) / 255f;

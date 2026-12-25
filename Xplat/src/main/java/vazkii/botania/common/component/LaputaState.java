@@ -13,8 +13,8 @@ package vazkii.botania.common.component;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +24,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-import io.netty.buffer.ByteBuf;
 
 public record LaputaState(BlockState blockState, Optional<CustomData> blockEntityData, @Nullable BlockPos nextPos, int yStart, int i, int j, int k) {
 
@@ -42,8 +41,8 @@ public record LaputaState(BlockState blockState, Optional<CustomData> blockEntit
 	 * Only encodes the block state, as no other data is required by the client.
 	 * TODO: is that a good idea to save bandwidth?
 	 */
-	public static final StreamCodec<ByteBuf, LaputaState> STREAM_CODEC = StreamCodec.composite(
-			ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), LaputaState::blockState,
+	public static final StreamCodec<RegistryFriendlyByteBuf, LaputaState> STREAM_CODEC = StreamCodec.composite(
+			Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, LaputaState::blockState,
 			LaputaState::fromNetwork
 	);
 

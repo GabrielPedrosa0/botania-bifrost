@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.loot;
 
+import org.jetbrains.annotations.Nullable;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.MapCodec;
 
@@ -33,9 +34,13 @@ public class RealPlayerCondition implements LootItemCondition {
 		return PlayerHelper.isTruePlayer(player);
 	}
 
-	@Override
 	public Set<ContextKey<?>> getReferencedContextParams() {
 		return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
+	}
+
+	@Override
+	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+		return null; // depends on the situation
 	}
 
 	@Override

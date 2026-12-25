@@ -79,7 +79,7 @@ public class BoreLens extends Lens {
 		Optional<GlobalPos> source = burst.getBurstSourcePosition();
 		if (!isManaBlock && canHarvest(harvestLevel, state) && hardness != -1 && (burst.isFake() || mana >= 24)) {
 			if (!burst.hasAlreadyCollidedAt(collidePos) && !burst.isFake()) {
-				List<ItemStack> items = Block.getDrops(state, (ServerLevel) level, collidePos, tile);
+				List<ItemStack> items = Block.getDrops(state, (ServerLevel) level, collidePos, tile, entity, ItemStack.EMPTY);
 
 				if (!level.destroyBlock(collidePos, false, entity)) {
 					return true;

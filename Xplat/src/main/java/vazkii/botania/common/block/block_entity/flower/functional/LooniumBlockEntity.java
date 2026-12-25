@@ -19,7 +19,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -449,7 +449,7 @@ public class LooniumBlockEntity extends FunctionalFlowerBlockEntity {
 		for (Map.Entry<Structure, LongSet> entry : structures.entrySet()) {
 			Structure structure = entry.getKey();
 			StructureStart start = structureManager.getStructureAt(pos, structure);
-			if (start.isValid()) {
+			if (start != null) {
 				Identifier structureId =
 						world.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(structure);
 				boolean insidePiece = structureManager.structureHasPieceAt(pos, start);
@@ -534,7 +534,7 @@ public class LooniumBlockEntity extends FunctionalFlowerBlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		writeStructureInfoNbt(tag);
 		return tag;

@@ -8,8 +8,8 @@
  */
 package vazkii.botania.client.core.handler;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -80,7 +80,7 @@ public final class BossBarHandler {
 	private static void drawHealthBar(GuiGraphicsExtractor gui, GaiaGuardianEntity currentBoss, int x, int y, int u, int v, int w, int h, float progress) {
 		// PORT-26.3: the grain and health fraction were shader uniforms; the GUI pipeline reads them off the tint
 		// (red = grain, alpha = health, see CoreShaders.GAIA_BOSS_BAR). Without the shader the bar is a plain blit.
-		RenderPipeline shader = CoreShaders.gaiaBossBar();
+		GuiPipeline shader = CoreShaders.gaiaBossBar();
 		int barW = (int) (w * progress);
 		if (shader != null) {
 			float time = currentBoss.getInvulTime();

@@ -141,6 +141,6 @@ public class FXSparkle extends SingleQuadParticle {
 	// PORT-26.3: a particle names a layer (atlas + pipeline) instead of setting up GL state around a draw. The
 	// particle atlas keeps its own sampler now, so the bilinear filtering the old code switched on is gone.
 	// The layers are "solid" so the engine never asks them for an order-independent-transparency pipeline.
-	private static final Layer NORMAL_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, CoreShaders.ADDITIVE_PARTICLE);
-	private static final Layer CORRUPT_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, CoreShaders.filmGrainParticle());
+	private static final Layer NORMAL_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, stage -> stage == null ? CoreShaders.ADDITIVE_PARTICLE : null);
+	private static final Layer CORRUPT_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, stage -> stage == null ? CoreShaders.filmGrainParticle() : null);
 }

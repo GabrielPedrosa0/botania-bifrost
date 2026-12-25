@@ -23,16 +23,16 @@ import static vazkii.botania.api.BotaniaAPI.botaniaRL;
 
 public class BotaniaIslandTypes {
 
-	public static final IslandType GRASS = new IslandType(BotaniaItems.PASTURE_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType PODZOL = new IslandType(BotaniaItems.BOREAL_SEEDS, SpecialFlowerBlockEntity.PODZOL_DELAY, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType MYCELIUM = new IslandType(BotaniaItems.INFESTATION_SPORES, SpecialFlowerBlockEntity.MYCELIUM_DELAY, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType SNOW = new IslandType(Items.SNOWBALL, 0, SoundEvents.SNOW_PLACE);
-	public static final IslandType DRY = new IslandType(BotaniaItems.DRY_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType GOLDEN = new IslandType(BotaniaItems.GOLDEN_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType VIVID = new IslandType(BotaniaItems.VIVID_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType SCORCHED = new IslandType(BotaniaItems.SCORCHED_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType INFUSED = new IslandType(BotaniaItems.INFUSED_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
-	public static final IslandType MUTATED = new IslandType(BotaniaItems.MUTATED_SEEDS, 0, SoundEvents.GRAVEL_PLACE);
+	public static final IslandType GRASS = new IslandType(BotaniaItems.PASTURE_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType PODZOL = new IslandType(BotaniaItems.BOREAL_SEEDS, SpecialFlowerBlockEntity.PODZOL_DELAY, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType MYCELIUM = new IslandType(BotaniaItems.INFESTATION_SPORES, SpecialFlowerBlockEntity.MYCELIUM_DELAY, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType SNOW = new IslandType(Items.SNOWBALL, 0, SoundEvents.SNOW.place().orElseThrow().value());
+	public static final IslandType DRY = new IslandType(BotaniaItems.DRY_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType GOLDEN = new IslandType(BotaniaItems.GOLDEN_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType VIVID = new IslandType(BotaniaItems.VIVID_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType SCORCHED = new IslandType(BotaniaItems.SCORCHED_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType INFUSED = new IslandType(BotaniaItems.INFUSED_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
+	public static final IslandType MUTATED = new IslandType(BotaniaItems.MUTATED_SEEDS, 0, SoundEvents.GRAVEL.place().orElseThrow().value());
 
 	public static void registerIslandTypes(BiConsumer<IslandType, Identifier> r) {
 		r.accept(GRASS, IslandType.DEFAULT_ID);

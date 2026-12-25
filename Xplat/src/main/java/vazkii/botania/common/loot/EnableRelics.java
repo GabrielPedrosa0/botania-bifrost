@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.loot;
 
+import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -24,6 +25,11 @@ public class EnableRelics implements LootItemCondition {
 	@Override
 	public boolean test(LootContext context) {
 		return BotaniaConfig.common().relicsEnabled();
+	}
+
+	@Override
+	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+		return null; // depends on the situation
 	}
 
 	@Override

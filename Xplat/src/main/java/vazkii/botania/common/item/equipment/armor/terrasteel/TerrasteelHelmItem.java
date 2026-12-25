@@ -48,7 +48,7 @@ public class TerrasteelHelmItem extends TerrasteelArmorItem implements ManaDisco
 				&& player.getItemBySlot(EquipmentSlot.HEAD) == stack
 				&& hasArmorSet(player)) {
 			int food = player.getFoodData().getFoodLevel();
-			if (food > 0 && food < 18 && player.isHurt() && player.tickCount % 80 == 0) {
+			if (food > 0 && food < 18 && player.canHealNaturally() && player.tickCount % 80 == 0) {
 				player.heal(1F);
 			}
 			if (player.tickCount % 10 == 0) {

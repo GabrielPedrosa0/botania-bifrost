@@ -9,6 +9,7 @@
 
 package vazkii.botania.network.clientbound;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -58,7 +59,7 @@ public record SparkManaFlowEffectPacket(int sparkId1, int sparkId2, DyeColor net
 			Vec3 receiverVec = VecHelper.fromEntityCenter(spark2).add((rng.nextDouble() - 0.5) * rc, (rng.nextDouble() - 0.5) * rc, (rng.nextDouble() - 0.5) * rc);
 
 			Vec3 motion = receiverVec.subtract(thisVec).scale(0.04);
-			int color = packet.network().getTextureDiffuseColor();
+			int color = CommonColors.TEXTURE_TINT_COLORS.pick(packet.network());
 			float r = ARGB.red(color) / 255f;
 			float g = ARGB.green(color) / 255f;
 			float b = ARGB.blue(color) / 255f;

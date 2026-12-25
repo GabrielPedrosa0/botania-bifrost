@@ -46,8 +46,8 @@ public class ColoredContentsPouchScreen extends AbstractContainerScreen<ColoredC
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		Matrix3x2fStack ms = guiGraphics.pose();
 		Minecraft mc = Minecraft.getInstance();
 		int k = (width - imageWidth) / 2;

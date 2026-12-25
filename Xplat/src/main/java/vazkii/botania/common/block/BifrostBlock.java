@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.block;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -36,8 +37,8 @@ public class BifrostBlock extends TransparentBlock implements BeaconBeamBlock {
 	}
 
 	@Override
-	public DyeColor getColor() {
-		return DyeColor.WHITE;
+	public int getColor() {
+		return CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
 	}
 
 	@SoftImplement("IBlockExtension")

@@ -58,6 +58,9 @@ import static net.minecraft.client.data.models.model.ModelLocationUtils.getModel
 import static vazkii.botania.api.BotaniaAPI.botaniaRL;
 
 public class BlockstateProvider implements DataProvider {
+	// PORT-26.4: vanilla removed this template and its model
+	private static final ModelTemplate CUBE_TOP = new ModelTemplate(Optional.of(botaniaRL("block/shapes/cube_top")), Optional.empty(),
+			TextureSlot.TOP, TextureSlot.SIDE);
 	protected final PackOutput packOutput;
 
 	protected final List<BlockModelDefinitionGenerator> blockStateGenerators = new ArrayList<>();
@@ -151,7 +154,7 @@ public class BlockstateProvider implements DataProvider {
 
 		singleVariantBlockState(
 				BotaniaBlocks.CACOPHONIUM_BLOCK,
-				ModelTemplates.CUBE_TOP.create(
+				CUBE_TOP.create(
 						BotaniaBlocks.CACOPHONIUM_BLOCK, (new TextureMapping())
 								.put(TextureSlot.SIDE, tex(getBlockTexture(Blocks.NOTE_BLOCK)))
 								.put(TextureSlot.TOP, tex(getBlockTexture(BotaniaBlocks.CACOPHONIUM_BLOCK, "_top"))),
@@ -835,7 +838,7 @@ public class BlockstateProvider implements DataProvider {
 		for (String variant : LibBlockNames.QUARTZ_VARIANTS) {
 			Identifier quartzId = botaniaRL(variant);
 			Block quartz = BuiltInRegistries.BLOCK.getValue(quartzId.withSuffix(LibBlockNames.BLOCK_SUFFIX));
-			singleVariantBlockState(quartz, ModelTemplates.CUBE_TOP.create(quartz,
+			singleVariantBlockState(quartz, CUBE_TOP.create(quartz,
 					TextureMapping.cubeTop(quartz),
 					this.modelOutput));
 

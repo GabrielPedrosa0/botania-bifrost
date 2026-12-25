@@ -8,6 +8,7 @@
  */
 package vazkii.botania.common.item.lens;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -134,7 +135,7 @@ public class LensItem extends Item implements ControlLensItem, CompositableLensI
 
 		DyeColor lensColor = getLensColor(stack);
 
-		return lensColor != null ? lensColor.getTextureDiffuseColor() : 0xFFFFFF;
+		return lensColor != null ? CommonColors.TEXTURE_TINT_COLORS.pick(lensColor) : 0xFFFFFF;
 	}
 
 	public static boolean isLensTinted(ItemStack stack) {

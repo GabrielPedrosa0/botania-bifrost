@@ -93,6 +93,6 @@ public class FXWisp extends SingleQuadParticle {
 	}
 
 	// PORT-26.3: see FXSparkle for the layer notes
-	private static final Layer NORMAL_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, CoreShaders.ADDITIVE_PARTICLE);
-	private static final Layer DIW_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, CoreShaders.ADDITIVE_PARTICLE_NO_DEPTH);
+	private static final Layer NORMAL_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, stage -> stage == null ? CoreShaders.ADDITIVE_PARTICLE : null);
+	private static final Layer DIW_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES, stage -> stage == null ? CoreShaders.ADDITIVE_PARTICLE_NO_DEPTH : null);
 }

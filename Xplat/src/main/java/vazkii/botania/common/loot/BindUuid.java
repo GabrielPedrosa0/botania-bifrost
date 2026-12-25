@@ -11,6 +11,7 @@ package vazkii.botania.common.loot;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -42,6 +43,9 @@ public class BindUuid extends LootItemConditionalFunction {
 
 		return stack;
 	}
+
+	@Override
+	protected void validateCustom(ValidationContext context) {}
 
 	@Override
 	public MapCodec<? extends LootItemConditionalFunction> codec() {

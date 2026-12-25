@@ -13,7 +13,7 @@ import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -244,7 +244,7 @@ public class BotanicalBreweryBlockEntity extends SimpleInventoryBlockEntity impl
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		NbtHelper.putVarInt(tag, TAG_MANA, mana);
 		return tag;

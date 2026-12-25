@@ -16,6 +16,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.suggestions.SuggestionContext;
@@ -47,7 +48,7 @@ public class SkyblockCommand {
 		// This isn't what we consider the "primary" name. It's just here to be a reminder for old /botania-skyblock-spread users.
 		// However some Mojang code seems to assume that aliases are made alphabetically...
 		LiteralArgumentBuilder<CommandSourceStack> commandBuilder = Commands.literal("botania-skyblock")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("help")
 						.executes(SkyblockCommand::printHelp))
 				.then(Commands.literal("island")
@@ -62,7 +63,7 @@ public class SkyblockCommand {
 						)
 						.then(Commands.argument("playerUuid", UuidArgument.uuid())
 								.suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(
-										SkyblockSavedData.get(ctx.getSource().getLevel()).skyblocks
+										SkyblockSavedData.get(((CommandSourceStack) ctx.getSource()).getLevel()).skyblocks
 												.values().stream().map(UUID::toString),
 										builder)))
 								.executes(ctx -> teleportToIsland(ctx, UuidArgument.getUuid(ctx, "playerUuid")))
@@ -75,7 +76,7 @@ public class SkyblockCommand {
 						)
 						.then(Commands.argument("playerUuid", UuidArgument.uuid())
 								.suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(
-										SkyblockSavedData.get(ctx.getSource().getLevel()).skyblocks
+										SkyblockSavedData.get(((CommandSourceStack) ctx.getSource()).getLevel()).skyblocks
 												.values().stream().map(UUID::toString),
 										builder)))
 								.executes(ctx -> rebuildIsland(ctx, UuidArgument.getUuid(ctx, "playerUuid")))

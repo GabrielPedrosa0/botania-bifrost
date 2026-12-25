@@ -59,7 +59,7 @@ public class ColoredContentsPouchMenu extends AbstractContainerMenu implements B
 		for (int row = 0; row < 2 * itemTypes.size(); ++row) {
 			for (int col = 0; col < 8; ++col) {
 				int slot = col + row * 8;
-				addSlot(new Slot(pouchInv, slot, 17 + col * 18, 26 + row * 18) {
+				addSlot(new Slot(pouchInv, slot, 17 + col * 18, 26 + row * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return pouch.isValidItemForSlot(slot, stack, colors, itemTypes);
@@ -71,7 +71,7 @@ public class ColoredContentsPouchMenu extends AbstractContainerMenu implements B
 		// TODO: adjust position of rows according to number of contained item types
 		for (int row = 0; row < 3; ++row) {
 			for (int col = 0; col < 9; ++col) {
-				addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 120 + row * 18));
+				addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 120 + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 
@@ -79,7 +79,7 @@ public class ColoredContentsPouchMenu extends AbstractContainerMenu implements B
 			if (playerInv.getItem(i) == this.pouch) {
 				addSlot(new SlotLocked(playerInv, i, 8 + i * 18, 178));
 			} else {
-				addSlot(new Slot(playerInv, i, 8 + i * 18, 178));
+				addSlot(new Slot(playerInv, i, 8 + i * 18, 178, Slot.Section.HOTBAR));
 			}
 		}
 

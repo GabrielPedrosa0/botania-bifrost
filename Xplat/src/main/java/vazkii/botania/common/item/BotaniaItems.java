@@ -350,7 +350,7 @@ public final class BotaniaItems {
 	public static final Item MANASTEEL_SHEARS = make(LibItemNames.MANASTEEL_SHEARS,
 			ManasteelShearsItem::new, manaRepairable(MANA_PER_DAMAGE_SHEARS)
 					.durability(SHEARS_DURABILITY * BotaniaItemTiers.MANASTEEL.durability() / ToolMaterial.IRON.durability())
-					.component(DataComponents.TOOL, ShearsItem.createToolProperties()));
+					.delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties));
 	public static final int ELEMENTIUM_DURABILITY_FACTOR = 18;
 	public static final Item ELEMENTIUM_HELMET = make(LibItemNames.ELEMENTIUM_HELMET,
 			props -> new ElementiumHelmItem(ArmorType.HELMET, BotaniaArmorMaterials.ELEMENTIUM, 0.11,
@@ -405,7 +405,7 @@ public final class BotaniaItems {
 	public static final Item ELEMENTIUM_SHEARS = make(LibItemNames.ELEMENTIUM_SHEARS,
 			ElementiumShearsItem::new, manaRepairable(MANA_PER_DAMAGE_SHEARS)
 					.durability(SHEARS_DURABILITY * BotaniaItemTiers.ELEMENTIUM.durability() / ToolMaterial.IRON.durability())
-					.component(DataComponents.TOOL, ShearsItem.createToolProperties()));
+					.delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties));
 	public static final int TERRASTEEL_DURABILITY_FACTOR = 34;
 	public static final Item TERRASTEEL_HELMET = make(LibItemNames.TERRASTEEL_HELMET,
 			props -> new TerrasteelHelmItem(ArmorType.HELMET, BotaniaArmorMaterials.TERRASTEEL,
@@ -499,7 +499,7 @@ public final class BotaniaItems {
 					props),
 			manaRepairable(MANA_PER_DAMAGE_VITREOUS_TOOL)
 					.pickaxe(BotaniaItemTiers.VITREOUS, ATTACK_DAMAGE_PICKAXE, ATTACK_SPEED_PICKAXE)
-					.component(DataComponents.TOOL, VitreousPickaxeItem.createTool()));
+					.delayedComponent(DataComponents.TOOL, VitreousPickaxeItem::createTool));
 	public static final int BOW_DURABILITY = 384; // like vanilla
 	public static final Item LIVINGWOOD_BOW = make(LibItemNames.LIVINGWOOD_BOW,
 			BowItem::new, manaRepairable(MANA_PER_DAMAGE_BOW)

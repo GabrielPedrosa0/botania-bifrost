@@ -8,7 +8,7 @@
  */
 package vazkii.botania.api.block;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 
@@ -18,8 +18,8 @@ public interface FloatingFlower {
 
 	void setIslandType(IslandType type);
 
-	Tag writeNBT(HolderLookup.Provider registries);
+	Tag writeNBT(HolderGetter.Provider registries);
 
-	void readNBT(CompoundTag nbt, HolderLookup.Provider registries);
+	void readNBT(CompoundTag nbt, HolderGetter.Provider registries);
 
 }

@@ -11,7 +11,7 @@ package vazkii.botania.common.block.block_entity;
 import com.google.common.base.Preconditions;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -87,7 +87,7 @@ public abstract class SimpleInventoryBlockEntity extends BlockEntity implements 
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		var tag = super.getUpdateTag(registries);
 		if (synchronize) {
 			// PORT-26.3: ContainerHelper writes through a ValueOutput now, so build one over the packet tag

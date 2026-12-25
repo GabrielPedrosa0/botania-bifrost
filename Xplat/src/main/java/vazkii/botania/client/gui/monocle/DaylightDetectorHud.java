@@ -9,6 +9,7 @@
 
 package vazkii.botania.client.gui.monocle;
 
+import vazkii.botania.common.helper.ColorHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
@@ -30,6 +31,6 @@ public record DaylightDetectorHud(BlockState state) implements SimpleTextAndIcon
 		Boolean inverted = state.getValue(BlockStateProperties.INVERTED);
 		return Component
 				.translatable("botaniamisc.monocle.daylight_detector." + (inverted ? "night" : "day"), powerComponent)
-				.withColor(inverted ? DyeColor.LIGHT_BLUE.getTextColor() : DyeColor.YELLOW.getTextColor());
+				.withColor(inverted ? ColorHelper.getTextColor(DyeColor.LIGHT_BLUE) : ColorHelper.getTextColor(DyeColor.YELLOW));
 	}
 }

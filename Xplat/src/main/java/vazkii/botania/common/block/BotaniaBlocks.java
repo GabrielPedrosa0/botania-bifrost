@@ -90,7 +90,7 @@ public final class BotaniaBlocks {
 					.instabreak()
 					.offsetType(BlockBehaviour.OffsetType.XZ)
 					.pushReaction(PushReaction.POPPED)
-					.sound(SoundType.GRASS));
+					.sound(BlockSoundSets.GRASS));
 	public static final MysticalFlowerBlock ORANGE_MYSTICAL_FLOWER = makeMysticalFlower(DyeColor.ORANGE,
 			BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER));
 	public static final MysticalFlowerBlock MAGENTA_MYSTICAL_FLOWER = makeMysticalFlower(DyeColor.MAGENTA,
@@ -160,7 +160,7 @@ public final class BotaniaBlocks {
 	// buried petals
 	public static final Block WHITE_BURIED_PETAL = makeBuriedPetal(DyeColor.WHITE,
 			BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER)
-					.sound(SoundType.MOSS)
+					.sound(BlockSoundSets.MOSS)
 					.lightLevel(constInt(4)));
 	public static final Block ORANGE_BURIED_PETAL = makeBuriedPetal(DyeColor.ORANGE,
 			BlockBehaviour.Properties.ofFullCopy(WHITE_BURIED_PETAL));
@@ -198,7 +198,7 @@ public final class BotaniaBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.PLANT)
 					.strength(0.5f)
-					.sound(SoundType.GRAVEL)
+					.sound(BlockSoundSets.GRAVEL)
 					.lightLevel(state -> state.getValue(BotaniaStateProperties.DIMMED) ? 3 : 15)
 	);
 	public static final Block ORANGE_FLOATING_FLOWER = makeFloatingMundaneFlower(DyeColor.ORANGE,
@@ -237,7 +237,7 @@ public final class BotaniaBlocks {
 			// Note: map color of properties is set to dye color
 			BlockBehaviour.Properties.of()
 					.strength(0.4f)
-					.sound(SoundType.MOSS));
+					.sound(BlockSoundSets.MOSS));
 	public static final Block ORANGE_PETAL_BLOCK = makePetalBlock(DyeColor.ORANGE,
 			BlockBehaviour.Properties.ofFullCopy(WHITE_PETAL_BLOCK));
 	public static final Block MAGENTA_PETAL_BLOCK = makePetalBlock(DyeColor.MAGENTA,
@@ -1161,35 +1161,35 @@ public final class BotaniaBlocks {
 
 	// petal apothecary variants
 	public static final Block PETAL_APOTHECARY = makePetalApothecary(LibBlockNames.PETAL_APOTHECARY,
-			SoundType.STONE, MapColor.STONE);
+			BlockSoundSets.STONE, MapColor.STONE);
 	public static final Block PETAL_APOTHECARY_DEEPSLATE = makePetalApothecary("deepslate" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE, MapColor.DEEPSLATE);
+			BlockSoundSets.DEEPSLATE, MapColor.DEEPSLATE);
 	public static final Block PETAL_APOTHECARY_LIVINGROCK = makePetalApothecary("livingrock" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.STONE, MapColor.TERRACOTTA_WHITE);
+			BlockSoundSets.STONE, MapColor.TERRACOTTA_WHITE);
 	public static final Block PETAL_APOTHECARY_BLACKSTONE = makePetalApothecary("blackstone" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.STONE, MapColor.COLOR_BLACK);
+			BlockSoundSets.STONE, MapColor.COLOR_BLACK);
 	public static final Block PETAL_APOTHECARY_NETHER_BRICKS = makePetalApothecary("nether_brick" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.NETHER_BRICKS, MapColor.NETHER);
+			BlockSoundSets.NETHER_BRICKS, MapColor.NETHER);
 	public static final Block PETAL_APOTHECARY_RED_NETHER_BRICKS = makePetalApothecary("red_nether_brick" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.NETHER_BRICKS, MapColor.NETHER);
+			BlockSoundSets.NETHER_BRICKS, MapColor.NETHER);
 	public static final Block PETAL_APOTHECARY_MOSSY = makePetalApothecary("mossy" + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.STONE, MapColor.STONE);
+			BlockSoundSets.STONE, MapColor.STONE);
 	public static final Block PETAL_APOTHECARY_FUCHSITE = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_FUCHSITE + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.TUFF, MapColor.PLANT);
+			BlockSoundSets.TUFF, MapColor.PLANT);
 	public static final Block PETAL_APOTHECARY_TALC = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_TALC + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.CALCITE, MapColor.SNOW);
+			BlockSoundSets.CALCITE, MapColor.SNOW);
 	public static final Block PETAL_APOTHECARY_GNEISS = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_GNEISS + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE_TILES, MapColor.COLOR_LIGHT_GRAY);
+			BlockSoundSets.DEEPSLATE_TILES, MapColor.COLOR_LIGHT_GRAY);
 	public static final Block PETAL_APOTHECARY_MYCELITE = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_MYCELITE + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE_BRICKS, MapColor.CRIMSON_STEM);
+			BlockSoundSets.DEEPSLATE_BRICKS, MapColor.CRIMSON_STEM);
 	public static final Block PETAL_APOTHECARY_CATACLASITE = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_CATACLASITE + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE_TILES, MapColor.TERRACOTTA_BROWN);
+			BlockSoundSets.DEEPSLATE_TILES, MapColor.TERRACOTTA_BROWN);
 	public static final Block PETAL_APOTHECARY_SOLITE = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_SOLITE + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE, MapColor.TERRACOTTA_ORANGE);
+			BlockSoundSets.DEEPSLATE, MapColor.TERRACOTTA_ORANGE);
 	public static final Block PETAL_APOTHECARY_LUNITE = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_LUNITE + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.DEEPSLATE, MapColor.COLOR_BLUE);
+			BlockSoundSets.DEEPSLATE, MapColor.COLOR_BLUE);
 	public static final Block PETAL_APOTHECARY_ROSY_TALC = makePetalApothecary(LibBlockNames.METAMORPHIC_VARIANT_ROSY_TALC + LibBlockNames.PETAL_APOTHECARY_SUFFIX,
-			SoundType.CALCITE, MapColor.TERRACOTTA_WHITE);
+			BlockSoundSets.CALCITE, MapColor.TERRACOTTA_WHITE);
 	public static final Block[] ALL_APOTHECARIES = new Block[] { PETAL_APOTHECARY, PETAL_APOTHECARY_DEEPSLATE,
 			PETAL_APOTHECARY_LIVINGROCK, PETAL_APOTHECARY_BLACKSTONE, PETAL_APOTHECARY_NETHER_BRICKS,
 			PETAL_APOTHECARY_RED_NETHER_BRICKS, PETAL_APOTHECARY_MOSSY, PETAL_APOTHECARY_FUCHSITE,
@@ -1200,7 +1200,7 @@ public final class BotaniaBlocks {
 	public static final Block LIVINGROCK = make(LibBlockNames.LIVINGROCK,
 			Block::new, BlockBehaviour.Properties.of()
 					.strength(2, 10)
-					.sound(SoundType.STONE)
+					.sound(BlockSoundSets.STONE)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.mapColor(MapColor.TERRACOTTA_WHITE)
 					.requiresCorrectToolForDrops());
@@ -1257,7 +1257,7 @@ public final class BotaniaBlocks {
 	public static final Block LIVINGWOOD_LOG = make(LibBlockNames.LIVINGWOOD + LibBlockNames.LOG_SUFFIX,
 			RotatedPillarBlock::new, BlockBehaviour.Properties.of()
 					.strength(2)
-					.sound(SoundType.WOOD)
+					.sound(BlockSoundSets.WOOD)
 					.instrument(NoteBlockInstrument.BASS)
 					.mapColor(state -> state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y
 							? MapColor.TERRACOTTA_RED
@@ -1503,7 +1503,7 @@ public final class BotaniaBlocks {
 			Block::new, BlockBehaviour.Properties.of()
 					.strength(3, 10)
 					.mapColor(MapColor.LAPIS)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.instrument(NoteBlockInstrument.IRON_XYLOPHONE)
 					.requiresCorrectToolForDrops());
 	public static final Block TERRASTEEL_BLOCK = make(LibBlockNames.TERRASTEEL_BLOCK,
@@ -1526,7 +1526,7 @@ public final class BotaniaBlocks {
 			TransparentBlock::new, BlockBehaviour.Properties.of()
 					.instrument(NoteBlockInstrument.HAT)
 					.strength(0.3F)
-					.sound(SoundType.GLASS)
+					.sound(BlockSoundSets.GLASS)
 					.noOcclusion()
 					.isValidSpawn(NO_SPAWN)
 					.isRedstoneConductor(NEVER)
@@ -1551,29 +1551,29 @@ public final class BotaniaBlocks {
 					.mapColor(MapColor.LAPIS)
 					.strength(3, 5)
 					.lightLevel(constInt(15))
-					.sound(SoundType.STONE));
+					.sound(BlockSoundSets.STONE));
 	public static final Block BOTANICAL_BREWERY = make(LibBlockNames.BOTANICAL_BREWERY,
 			BotanicalBreweryBlock::new, BlockBehaviour.Properties.ofFullCopy(LIVINGROCK));
 	public static final Block TERRESTRIAL_AGGLOMERATION_PLATE = make(LibBlockNames.TERRESTRIAL_AGGLOMERATION_PLATE,
 			TerrestrialAgglomerationPlateBlock::new, BlockBehaviour.Properties.of()
 					.mapColor(MapColor.LAPIS)
 					.strength(3, 10)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.requiresCorrectToolForDrops());
 	public static final Block ELVEN_GATEWAY_CORE = make(LibBlockNames.ELVEN_GATEWAY_CORE,
 			AlfheimPortalBlock::new, BlockBehaviour.Properties.ofFullCopy(LIVINGWOOD)
 					.strength(10)
-					.sound(SoundType.WOOD)
+					.sound(BlockSoundSets.WOOD)
 					.lightLevel(state -> state.getValue(
 							BotaniaStateProperties.ALFPORTAL_STATE) != AlfheimPortalState.OFF ? 15 : 0));
 
 	// pylons
 	public static final Block MANA_PYLON = make(LibBlockNames.MANA_PYLON,
 			ManaPylonBlock::new, BlockBehaviour.Properties.of()
-					.mapColor(DyeColor.LIGHT_BLUE)
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.LIGHT_BLUE))
 					.noOcclusion()
 					.strength(5.5F)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.lightLevel(constInt(7))
 					.requiresCorrectToolForDrops());
 	public static final Block NATURA_PYLON = make(LibBlockNames.NATURA_PYLON,
@@ -1581,7 +1581,7 @@ public final class BotaniaBlocks {
 					.mapColor(MapColor.EMERALD));
 	public static final Block GAIA_PYLON = make(LibBlockNames.GAIA_PYLON,
 			GaiaPylonBlock::new, BlockBehaviour.Properties.ofFullCopy(MANA_PYLON)
-					.mapColor(DyeColor.PINK));
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)));
 
 	public static final Block MANA_SPLITTER = make(LibBlockNames.MANA_SPLITTER,
 			ManaSplitterBlock::new, BlockBehaviour.Properties.ofFullCopy(LIVINGROCK));
@@ -1593,7 +1593,7 @@ public final class BotaniaBlocks {
 	public static final Block FORCE_RELAY = make(LibBlockNames.FORCE_RELAY,
 			ForceRelayBlock::new, BlockBehaviour.Properties.of()
 					.strength(2, 10)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.mapColor(MapColor.COLOR_PURPLE)
 					.isValidSpawn(NO_SPAWN));
 	public static final Block SPREADER_TURNTABLE = make(LibBlockNames.TURNTABLE,
@@ -1602,7 +1602,7 @@ public final class BotaniaBlocks {
 			TinyPlanetBlock::new, BlockBehaviour.Properties.of()
 					.mapColor(MapColor.DEEPSLATE)
 					.strength(20, 100)
-					.sound(SoundType.DEEPSLATE)
+					.sound(BlockSoundSets.DEEPSLATE)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.requiresCorrectToolForDrops());
 	public static final Block DRUM_OF_THE_WILD = make(LibBlockNames.DRUM_OF_THE_WILD,
@@ -1615,7 +1615,7 @@ public final class BotaniaBlocks {
 			DrumOfTheCanopyBlock::new, BlockBehaviour.Properties.ofFullCopy(DRUM_OF_THE_WILD));
 	public static final Block LIFE_IMBUER = make(LibBlockNames.LIFE_IMBUER,
 			LifeImbuerBlock::new, BlockBehaviour.Properties.of()
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.strength(3)
 					.requiresCorrectToolForDrops());
 	public static final Block MANA_FLUXFIELD = make(LibBlockNames.MANA_FLUXFIELD,
@@ -1640,7 +1640,7 @@ public final class BotaniaBlocks {
 	public static final Block EYE_OF_THE_ANCIENTS = make(LibBlockNames.EYE_OF_THE_ANCIENTS,
 			EyeOfTheAncientsBlock::new, BlockBehaviour.Properties.of()
 					.strength(5, 10)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.requiresCorrectToolForDrops());
 	public static final Block SOLID_VINE = make(LibBlockNames.SOLID_VINE,
 			SolidVineBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.VINE)
@@ -1662,7 +1662,7 @@ public final class BotaniaBlocks {
 	public static final Block TINY_POTATO = make(LibBlockNames.TINY_POTATO,
 			TinyPotatoBlock::new, BlockBehaviour.Properties.of()
 					.strength(0.25F)
-					.mapColor(DyeColor.PINK));
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)));
 	public static final Block ENDER_OVERSEER = make(LibBlockNames.ENDER_OVERSEER,
 			EnderOverseerBlock::new, BlockBehaviour.Properties.ofFullCopy(MANASTEEL_BLOCK));
 	public static final Block RED_STRINGED_CONTAINER = make(LibBlockNames.RED_STRINGED_CONTAINER,
@@ -1681,8 +1681,8 @@ public final class BotaniaBlocks {
 	public static final Block CORPOREA_FUNNEL = make(LibBlockNames.CORPOREA_FUNNEL,
 			CorporeaFunnelBlock::new, BlockBehaviour.Properties.of()
 					.strength(5.5F)
-					.mapColor(DyeColor.PURPLE)
-					.sound(SoundType.METAL)
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE))
+					.sound(BlockSoundSets.METAL)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.requiresCorrectToolForDrops());
 	public static final Block CORPOREA_INTERCEPTOR = make(LibBlockNames.CORPOREA_INTERCEPTOR,
@@ -1707,12 +1707,12 @@ public final class BotaniaBlocks {
 			props -> new ButtonBlock(BotaniaBlockSetTypes.CORPOREA_BLOCK_SET, 20,
 					props),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BUTTON)
-					.mapColor(DyeColor.PURPLE));
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)));
 	public static final Block CORPOREA_PRESSURE_PLATE = make(LibBlockNames.CORPOREA_PREFIX + LibBlockNames.PRESSURE_PLATE_SUFFIX,
 			props -> new PressurePlateBlock(BotaniaBlockSetTypes.CORPOREA_BLOCK_SET,
 					props),
 			BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE)
-					.mapColor(DyeColor.PURPLE));
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)));
 	public static final Block CORPOREA_BRICKS = make(LibBlockNames.CORPOREA_PREFIX + LibBlockNames.BRICKS_SUFFIX,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(CORPOREA_BLOCK));
 	public static final Block CORPOREA_BRICK_STAIRS = make(LibBlockNames.CORPOREA_PREFIX + LibBlockNames.BRICK_INFIX + LibBlockNames.STAIRS_SUFFIX,
@@ -1729,7 +1729,7 @@ public final class BotaniaBlocks {
 			HoveringHourglassBlock::new, BlockBehaviour.Properties.of()
 					.mapColor(MapColor.GOLD)
 					.strength(2)
-					.sound(SoundType.METAL));
+					.sound(BlockSoundSets.METAL));
 	public static final Block SPECTRAL_RAIL = make(LibBlockNames.SPECTRAL_RAIL,
 			SpectralRailBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL));
 	public static final Block LUMINIZER = make(LibBlockNames.LUMINIZER,
@@ -1749,11 +1749,11 @@ public final class BotaniaBlocks {
 	public static final Block CELLULAR_BLOCK = make(LibBlockNames.CELLULAR_BLOCK,
 			CellularBlock::new, BlockBehaviour.Properties.of()
 					.pushReaction(PushReaction.POPPED)
-					.sound(SoundType.WOOL));
+					.sound(BlockSoundSets.WOOL));
 	public static final Block TERU_TERU_BOZU = make(LibBlockNames.TERU_TERU_BOZU,
-			TeruTeruBozuBlock::new, BlockBehaviour.Properties.of().sound(SoundType.WOOL)
+			TeruTeruBozuBlock::new, BlockBehaviour.Properties.of().sound(BlockSoundSets.WOOL)
 					.instrument(NoteBlockInstrument.GUITAR)
-					.mapColor(DyeColor.WHITE));
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.WHITE)));
 	public static final Block LIVINGWOOD_AVATAR = make(LibBlockNames.LIVINGWOOD_AVATAR,
 			AvatarBlock::new, BlockBehaviour.Properties.ofFullCopy(LIVINGWOOD));
 	public static final Block FAKE_AIR = make(LibBlockNames.FAKE_AIR,
@@ -1767,31 +1767,31 @@ public final class BotaniaBlocks {
 	public static final Block LIVING_ROOT = make(LibBlockNames.LIVING_ROOTS,
 			LivingRootBlock::new, BlockBehaviour.Properties.of()
 					.strength(1.2F)
-					.sound(SoundType.WOOD));
+					.sound(BlockSoundSets.WOOD));
 	public static final Block FEL_PUMPKIN = make(LibBlockNames.FEL_PUMPKIN,
 			FelPumpkinBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARVED_PUMPKIN));
 	public static final Block COCOON_OF_CAPRICE = make(LibBlockNames.COCOON_OF_CAPRICE,
 			CocoonBlock::new, BlockBehaviour.Properties.of()
 					.strength(3, 60)
-					.sound(SoundType.WOOL));
+					.sound(BlockSoundSets.WOOL));
 	public static final Block ANIMATED_TORCH = make(LibBlockNames.ANIMATED_TORCH,
 			AnimatedTorchBlock::new, BlockBehaviour.Properties.of()
 					.noCollision()
 					.instabreak()
 					.lightLevel(state -> state.getValue(AnimatedTorchBlock.TRIGGERED) ? 0 : 7)
-					.sound(SoundType.WOOD)
+					.sound(BlockSoundSets.WOOD)
 					.pushReaction(PushReaction.POPPED));
 	public static final Block STARFIELD_CREATOR = make(LibBlockNames.STARFIELD_CREATOR,
 			StarfieldCreatorBlock::new, BlockBehaviour.Properties.of()
-					.mapColor(DyeColor.PINK)
+					.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK))
 					.strength(5, 2000)
-					.sound(SoundType.METAL));
+					.sound(BlockSoundSets.METAL));
 
 	public static final Block AZULEJO_0 = make(LibBlockNames.AZULEJO_PREFIX + 0,
 			Block::new, BlockBehaviour.Properties.of()
 					.mapColor(MapColor.LAPIS)
 					.strength(2, 5)
-					.sound(SoundType.STONE)
+					.sound(BlockSoundSets.STONE)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.requiresCorrectToolForDrops());
 	public static final Block AZULEJO_1 = make(LibBlockNames.AZULEJO_PREFIX + 1,
@@ -1828,7 +1828,7 @@ public final class BotaniaBlocks {
 	public static final Block MANA_FLAME = make(LibBlockNames.MANA_FLAME,
 			ManaFlameBlock::new, BlockBehaviour.Properties.of()
 					.pushReaction(PushReaction.POPPED)
-					.sound(SoundType.WOOL)
+					.sound(BlockSoundSets.WOOL)
 					.lightLevel(constInt(15))
 					.noCollision());
 	public static final Block BLAZE_MESH = make(LibBlockNames.BLAZE_BLOCK,
@@ -2106,7 +2106,7 @@ public final class BotaniaBlocks {
 	public static final Block FUCHSITE = make(LibBlockNames.METAMORPHIC_VARIANT_FUCHSITE,
 			Block::new, BlockBehaviour.Properties.of()
 					.strength(1.5F, 10)
-					.sound(SoundType.TUFF)
+					.sound(BlockSoundSets.TUFF)
 					.instrument(NoteBlockInstrument.BASEDRUM)
 					.requiresCorrectToolForDrops()
 					.mapColor(MapColor.WARPED_NYLIUM));
@@ -2151,7 +2151,7 @@ public final class BotaniaBlocks {
 
 	public static final Block TALC = make(LibBlockNames.METAMORPHIC_VARIANT_TALC,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.CALCITE)
+					.sound(BlockSoundSets.CALCITE)
 					.mapColor(MapColor.QUARTZ));
 	public static final Block TALC_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_TALC + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(TALC.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(TALC));
@@ -2194,7 +2194,7 @@ public final class BotaniaBlocks {
 
 	public static final Block GNEISS = make(LibBlockNames.METAMORPHIC_VARIANT_GNEISS,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.DEEPSLATE_TILES)
+					.sound(BlockSoundSets.DEEPSLATE_TILES)
 					.mapColor(MapColor.GLOW_LICHEN));
 	public static final Block GNEISS_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_GNEISS + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(GNEISS.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(GNEISS));
@@ -2237,7 +2237,7 @@ public final class BotaniaBlocks {
 
 	public static final Block MYCELITE = make(LibBlockNames.METAMORPHIC_VARIANT_MYCELITE,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.DEEPSLATE_BRICKS)
+					.sound(BlockSoundSets.DEEPSLATE_BRICKS)
 					.mapColor(MapColor.TERRACOTTA_PURPLE));
 	public static final Block MYCELITE_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_MYCELITE + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(MYCELITE.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(MYCELITE));
@@ -2280,7 +2280,7 @@ public final class BotaniaBlocks {
 
 	public static final Block CATACLASITE = make(LibBlockNames.METAMORPHIC_VARIANT_CATACLASITE,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.DEEPSLATE_TILES)
+					.sound(BlockSoundSets.DEEPSLATE_TILES)
 					.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
 	public static final Block CATACLASITE_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_CATACLASITE + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(CATACLASITE.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(CATACLASITE));
@@ -2323,7 +2323,7 @@ public final class BotaniaBlocks {
 
 	public static final Block SOLITE = make(LibBlockNames.METAMORPHIC_VARIANT_SOLITE,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.DEEPSLATE)
+					.sound(BlockSoundSets.DEEPSLATE)
 					.mapColor(MapColor.DIRT));
 	public static final Block SOLITE_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_SOLITE + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(SOLITE.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(SOLITE));
@@ -2366,7 +2366,7 @@ public final class BotaniaBlocks {
 
 	public static final Block LUNITE = make(LibBlockNames.METAMORPHIC_VARIANT_LUNITE,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.DEEPSLATE)
+					.sound(BlockSoundSets.DEEPSLATE)
 					.mapColor(MapColor.TERRACOTTA_BLUE));
 	public static final Block LUNITE_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_LUNITE + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(LUNITE.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(LUNITE));
@@ -2409,7 +2409,7 @@ public final class BotaniaBlocks {
 
 	public static final Block ROSY_TALC = make(LibBlockNames.METAMORPHIC_VARIANT_ROSY_TALC,
 			Block::new, BlockBehaviour.Properties.ofFullCopy(FUCHSITE)
-					.sound(SoundType.CALCITE)
+					.sound(BlockSoundSets.CALCITE)
 					.mapColor(MapColor.TERRACOTTA_WHITE));
 	public static final Block ROSY_TALC_STAIRS = make(LibBlockNames.METAMORPHIC_VARIANT_ROSY_TALC + LibBlockNames.STAIRS_SUFFIX,
 			props -> new StairBlock(ROSY_TALC.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(ROSY_TALC));
@@ -3260,7 +3260,7 @@ public final class BotaniaBlocks {
 	private static PetalBlock makePetalBlock(DyeColor color, BlockBehaviour.Properties properties) {
 		return make(
 				color.getSerializedName() + LibBlockNames.PETAL_BLOCK_SUFFIX,
-				props -> new PetalBlock(color, props), properties.mapColor(color)
+				props -> new PetalBlock(color, props), properties.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
 		);
 	}
 

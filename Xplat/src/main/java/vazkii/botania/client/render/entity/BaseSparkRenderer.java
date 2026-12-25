@@ -11,6 +11,7 @@ package vazkii.botania.client.render.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -62,7 +63,7 @@ public abstract class BaseSparkRenderer<T extends SparkBaseEntity> extends Entit
 		state.spinningIcon = getSpinningIcon(tEntity);
 		state.time = (tEntity.level().getGameTime() % 24000) + partialTicks + new Random(tEntity.getId()).nextInt(200);
 		state.alpha = 0.1F + (tEntity.isInvisible() ? 0 : 1) * 0.8F;
-		state.networkColor = tEntity.getNetwork().getTextureDiffuseColor();
+		state.networkColor = CommonColors.TEXTURE_TINT_COLORS.pick(tEntity.getNetwork());
 	}
 
 	@Override
