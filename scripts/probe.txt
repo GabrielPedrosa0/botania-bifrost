@@ -1,7 +1,1 @@
-~BlockSoundCollection
-net.minecraft.world.level.block.sounds.BlockSoundCollection
-net.minecraft.client.gui.screens.social.EntityPortraitWidget%\(
-net.minecraft.world.level.storage.loot.Validatable
-net.minecraft.world.level.storage.loot.ValidationContext
-net.minecraft.world.level.storage.loot.LootContextUser
-~ContextUser
+net.minecraft.world.level.storage.loot.predicates.LootItemCondition$ContextUser
