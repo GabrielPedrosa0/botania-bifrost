@@ -13,3 +13,5 @@ while read -r c; do
     *) javap -p -cp "$CP" "$c" 2>&1 | grep -vE 'Compiled|lambda\$' | sed 's/net\.minecraft\./nm./g; s/java\.lang\.//g; s/java\.util\.//g' ;;
   esac
 done < scripts/probe.txt
+
+python3 scripts/check_mixins.py "$CP" $(find Xplat/src/main Fabric/src/main -type d -name mixin)

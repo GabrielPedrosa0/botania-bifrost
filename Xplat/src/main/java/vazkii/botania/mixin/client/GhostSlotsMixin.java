@@ -8,6 +8,7 @@
  */
 package vazkii.botania.mixin.client;
 
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.recipebook.GhostSlots;
 import net.minecraft.world.item.ItemStack;
 
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import vazkii.botania.client.core.RecipeBookAccess;
 
@@ -37,13 +38,13 @@ public class GhostSlotsMixin implements RecipeBookAccess {
 		return botania_hoveredGhostRecipeStack;
 	}
 
-	@Inject(method = "extractTooltip", at = @At("HEAD"))
-	private void forgetHoveredGhostStack(CallbackInfo ci) {
+	@Inject(method = "getTooltip", at = @At("HEAD"))
+	private void forgetHoveredGhostStack(CallbackInfoReturnable<Tooltip> cir) {
 		botania_hoveredGhostRecipeStack = null;
 	}
 
 	// Captures the stack that has its tooltip drawn.
-	@ModifyVariable(method = "extractTooltip", at = @At("STORE"), ordinal = 0, require = 0)
+	@ModifyVariable(method = "getTooltip", at = @At("STORE"), ordinal = 0, require = 0)
 	private ItemStack captureHoveredGhostStack(ItemStack stack) {
 		botania_hoveredGhostRecipeStack = stack;
 		return stack;

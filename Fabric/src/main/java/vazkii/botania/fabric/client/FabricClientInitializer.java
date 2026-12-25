@@ -19,9 +19,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -31,19 +29,20 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys;
 import net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemTintSources;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugGroups;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -52,11 +51,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import vazkii.botania.api.BotaniaAPI;
 import vazkii.botania.api.BotaniaAPIClient;
@@ -105,7 +107,7 @@ public class FabricClientInitializer implements ClientModInitializer {
 	private static final DebugScreenEntry DEBUG_ENTRY = (displayer, level, clientChunk, serverChunk) -> {
 		List<String> lines = new ArrayList<>();
 		DebugHandler.onDrawDebugText(lines);
-		lines.forEach(displayer::addLine);
+		lines.stream().filter(line -> !line.isEmpty()).forEach(line -> displayer.addToGroup(DebugGroups.MISC, line));
 	};
 
 	public FabricClientInitializer() {
@@ -126,10 +128,12 @@ public class FabricClientInitializer implements ClientModInitializer {
 			IrisIntegration.init();
 		}
 
+		@SuppressWarnings("unchecked")
+		var menuScreens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
 		// Guis (MenuScreens#register is opened up by Fabric's transitive access widener)
-		MenuScreens.register(BotaniaItems.COLORED_CONTENTS_POUCH_MENU_TYPE, ColoredContentsPouchScreen::new);
-		MenuScreens.register(BotaniaItems.TRINKET_CASE_MENU_TYPE, TrinketCaseScreen::new);
-		MenuScreens.register(BotaniaItems.HAND_OF_ENDER_MENU_TYPE, HandOfEnderScreen::new);
+		MenuScreens.register(menuScreens, BotaniaItems.COLORED_CONTENTS_POUCH_MENU_TYPE, ColoredContentsPouchScreen::new);
+		MenuScreens.register(menuScreens, BotaniaItems.TRINKET_CASE_MENU_TYPE, TrinketCaseScreen::new);
+		MenuScreens.register(menuScreens, BotaniaItems.HAND_OF_ENDER_MENU_TYPE, HandOfEnderScreen::new);
 
 		// Blocks and Items
 		// PORT-26.3: resource models are Fabric extra models (FabricExtraModels), handed to MiscellaneousModels once the
@@ -160,19 +164,28 @@ public class FabricClientInitializer implements ClientModInitializer {
 			}
 		});
 		clientResources.addListenerOrdering(ResourceReloaderKeys.Client.MODELS, EXTRA_MODELS_LISTENER_ID);
-		// PORT-26.3: the item model properties, tint sources and special renderers go into vanilla's id mappers, which
-		// Fabric's transitive access widener opens up
-		BotaniaItemProperties.registerTests(ConditionalItemModelProperties.ID_MAPPER::put);
-		BotaniaItemProperties.registerRanges(RangeSelectItemModelProperties.ID_MAPPER::put);
-		ColorHandler.submitItemTintSources(ItemTintSources.ID_MAPPER::put);
-		BotaniaSpecialModelRenderers.register(SpecialModelRenderers.ID_MAPPER::put);
+		// PORT-26.3: the item model properties, tint sources and special renderers go into vanilla's client registries
+		BotaniaItemProperties.registerTests((id, codec) -> Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, id, codec));
+		BotaniaItemProperties.registerRanges((id, codec) -> Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, id, codec));
+		ColorHandler.submitItemTintSources((id, codec) -> Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id, codec));
+		BotaniaSpecialModelRenderers.register((id, codec) -> Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, id, codec));
 		// PORT-26.3: block render layers are read off the textures since 26.1, BlockRenderLayers is gone
 
 		// BE/Entity Renderer
 		BotaniaLayerDefinitions.init((loc, supplier) -> ModelLayerRegistry.registerModelLayer(loc, supplier::get));
-		EntityRenderers.registerBlockEntityRenderers(BlockEntityRendererRegistry::register);
+		EntityRenderers.registerBlockEntityRenderers(new EntityRenderers.BERConsumer() {
+			@Override
+			public <E extends BlockEntity, S extends BlockEntityRenderState> void register(BlockEntityType<E> type, BlockEntityRendererProvider<? super E, S> factory) {
+				Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), factory);
+			}
+		});
 		// PORT-26.3: block items drawn by their block entity renderer are special model renderers now (BotaniaSpecialModelRenderers)
-		EntityRenderers.registerEntityRenderers(EntityRendererRegistry::register);
+		EntityRenderers.registerEntityRenderers(new EntityRenderers.EntityRendererConsumer() {
+			@Override
+			public <E extends Entity> void accept(EntityType<? extends E> entityType, EntityRendererProvider<E> entityRendererFactory) {
+				Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(entityType), entityRendererFactory);
+			}
+		});
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register(this::initAuxiliaryRender);
 
 		BotaniaParticles.FactoryHandler.registerFactories(new BotaniaParticles.FactoryHandler.Consumer() {
@@ -190,13 +203,13 @@ public class FabricClientInitializer implements ClientModInitializer {
 		// PORT-26.3: a layer attached after a vanilla element inherits that element's render condition (the experience
 		// level only draws at level 1 and up), so the main HUD goes last, as HudRenderCallback drew it; it checks the
 		// hidden-HUD state itself
-		HudElementRegistry.addLast(botaniaRL("mana_hud"), HUDHandler::onDrawExperienceBarPost);
-		HudElementRegistry.addLast(botaniaRL("air_level_hud"), HUDHandler::onDrawAirLevelPost);
+		HudElementRegistry.addLast(botaniaRL("mana_hud"), gui -> HUDHandler.onDrawExperienceBarPost(gui, gui.deltaTracker()));
+		HudElementRegistry.addLast(botaniaRL("air_level_hud"), gui -> HUDHandler.onDrawAirLevelPost(gui, gui.deltaTracker()));
 		ItemTooltipCallback.EVENT.register(TooltipHandler::onTooltipEvent);
 		ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> ScreenKeyboardEvents.beforeKeyPress(screen)
 				.register((screen2, event) -> CorporeaInputHandler.buttonPressed(event)));
 		ClientTooltipComponentCallback.EVENT.register(ManaBarTooltipComponent::tryConvert);
-		DebugScreenEntries.register(botaniaRL("debug"), DEBUG_ENTRY);
+		Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, botaniaRL("debug"), DEBUG_ENTRY);
 
 		// Etc
 		ClientProxy.initSeasonal();

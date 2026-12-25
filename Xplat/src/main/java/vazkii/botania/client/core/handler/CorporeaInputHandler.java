@@ -10,6 +10,7 @@ package vazkii.botania.client.core.handler;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -74,7 +75,8 @@ public class CorporeaInputHandler {
 	private static ItemStack getStackUnderMouse() {
 		Screen screen = Minecraft.getInstance().gui.screen();
 		if (screen instanceof AbstractContainerScreen) {
-			Slot slotUnderMouse = ((AbstractContainerScreenAccessor) screen).botania_getHoveredSlot();
+			SlotWidget slotWidget = ((AbstractContainerScreenAccessor) screen).botania_getHoveredSlot();
+			Slot slotUnderMouse = slotWidget == null ? null : slotWidget.slot();
 			if (slotUnderMouse != null && slotUnderMouse.hasItem()) {
 				return slotUnderMouse.getItem().copy();
 			}

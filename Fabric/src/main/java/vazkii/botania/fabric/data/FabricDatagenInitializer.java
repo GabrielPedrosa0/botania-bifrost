@@ -13,17 +13,12 @@ package vazkii.botania.fabric.data;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.minecraft.client.color.item.ItemTintSources;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.damagesource.DamageType;
 
-import vazkii.botania.client.BotaniaItemProperties;
-import vazkii.botania.client.render.ColorHandler;
 import vazkii.botania.common.block.BotaniaBannerPatterns;
 import vazkii.botania.data.BannerPatternProvider;
 import vazkii.botania.data.BannerPatternTagsProvider;
@@ -62,11 +57,8 @@ import static vazkii.botania.common.BotaniaDamageTypes.*;
 public class FabricDatagenInitializer implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator generator) {
-		// PORT-26.3: the item model definitions are written through the item model codecs, which look Botania's item
-		// properties and tint sources up by id, so they are registered here as well as in the client initializer
-		BotaniaItemProperties.registerTests(ConditionalItemModelProperties.ID_MAPPER::put);
-		BotaniaItemProperties.registerRanges(RangeSelectItemModelProperties.ID_MAPPER::put);
-		ColorHandler.submitItemTintSources(ItemTintSources.ID_MAPPER::put);
+		// PORT-26.4: the item properties and tint sources the item model codecs look up are in client registries, which
+		// the client initializer has filled by now
 		// PORT-26.3: bind the item components (a server job normally), the recipe providers build item stacks
 		DatagenItemComponents.bind();
 		if (System.getProperty("botania.xplat_datagen") != null) {

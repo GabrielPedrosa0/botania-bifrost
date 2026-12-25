@@ -50,7 +50,7 @@ public abstract class GuiButtonEntryMixin extends Button implements DogEnabler {
 
 	// PORT-26.3: Patchouli 26.3 draws the button in extractContents
 	@Inject(method = "extractContents", at = @At("HEAD"))
-	private void updateDogPos(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+	private void updateDogPos(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (botania_enabledDog) {
 			botania_dogPos += Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks() * 10;
 			setX(Math.max(getX(), (int) botania_dogPos + 10));
@@ -58,7 +58,7 @@ public abstract class GuiButtonEntryMixin extends Button implements DogEnabler {
 	}
 
 	@Inject(method = "extractContents", at = @At("TAIL"))
-	private void renderDog(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+	private void renderDog(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (botania_enabledDog) {
 			graphics.blit(GuiPipeline.TEXTURED, BOTANIA_DOG_TEXTURE, (int) botania_dogPos, getY(), botania_dogPos % 100 < 50 ? 23 : 0, 0, 23, 19, 64, 64);
 		}
