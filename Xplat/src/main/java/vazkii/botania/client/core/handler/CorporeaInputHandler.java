@@ -86,9 +86,11 @@ public class CorporeaInputHandler {
 					&& ((AbstractRecipeBookScreenAccessor) recipeScreen).botania_getRecipeBookComponent().isVisible()) {
 				RecipeBookComponent<?> recipeBook = ((AbstractRecipeBookScreenAccessor) recipeScreen).botania_getRecipeBookComponent();
 				RecipeBookPage page = ((RecipeBookComponentAccessor) recipeBook).botania_getRecipeBookPage();
-				RecipeButton widget = ((RecipeBookPageAccessor) page).botania_getHoveredButton();
-				if (widget != null) {
-					return widget.getDisplayStack();
+				// PORT-26.4: the page no longer remembers the hovered button
+				for (RecipeButton widget : ((RecipeBookPageAccessor) page).botania_getButtons()) {
+					if (widget.isVisible() && widget.isHovered()) {
+						return widget.getDisplayStack();
+					}
 				}
 				ItemStack stack = ((RecipeBookAccess) recipeBook).botania_getHoveredGhostRecipeStack();
 				if (stack != null) {

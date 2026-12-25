@@ -32,11 +32,11 @@ public class RegistryHelper {
 	}
 
 	public static <T> HolderProxy<T> lazyHolderProxy(ResourceKey<Registry<T>> registryKey, Identifier id, Supplier<T> valueSupplier) {
-		return new HolderProxy<T>(ResourceKey.create(registryKey, id), valueSupplier);
+		return new HolderProxy<>(ResourceKey.create(registryKey, id), null, valueSupplier);
 	}
 
 	public static <T> HolderProxy<T> holderProxy(ResourceKey<Registry<T>> registryKey, Identifier id, T value) {
-		return new HolderProxy<T>(ResourceKey.create(registryKey, id), value);
+		return new HolderProxy<>(ResourceKey.create(registryKey, id), value, () -> value);
 	}
 
 	public static class HolderProxy<T> extends Holder.Reference<T> {
@@ -48,19 +48,11 @@ public class RegistryHelper {
 		private Reference<T> reference = null;
 
 		@SuppressWarnings("unchecked")
-		public HolderProxy(ResourceKey<T> resourceKey, T value) {
-			super(Type.STAND_ALONE, (HolderOwner<T>) DUMMY_OWNER, resourceKey, value);
-			this.resourceKey = resourceKey;
-			this.value = () -> value;
-			this.directValue = true;
-		}
-
-		@SuppressWarnings("unchecked")
-		public HolderProxy(ResourceKey<T> resourceKey, Supplier<T> valueSupplier) {
-			super(Type.STAND_ALONE, (HolderOwner<T>) DUMMY_OWNER, resourceKey, null);
+		private HolderProxy(ResourceKey<T> resourceKey, @Nullable T directValue, Supplier<T> valueSupplier) {
+			super(Type.STAND_ALONE, (HolderOwner<T>) DUMMY_OWNER, resourceKey, directValue);
 			this.resourceKey = resourceKey;
 			this.value = valueSupplier;
-			this.directValue = false;
+			this.directValue = directValue != null;
 		}
 
 		public void register(Registry<T> registry) {

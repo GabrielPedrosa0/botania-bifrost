@@ -33,13 +33,7 @@ public abstract class ClientLevelDataMixin implements SkyblockWorldInfo {
 		gardenOfGlass = true;
 	}
 
-	@Inject(at = @At("HEAD"), method = "getHorizonHeight", cancellable = true)
-	private void gogHorizon(CallbackInfoReturnable<Double> cir) {
-		if (gardenOfGlass) {
-			cir.setReturnValue(0.0);
-		}
-	}
-
+	// PORT-26.4: the horizon height hook is gone, vanilla only darkens the sky below the bottom of the world now
 	// PORT-26.3: the clear colour scale became the void darkness onset range; 1 is what flat worlds use
 	@Inject(at = @At("HEAD"), method = "voidDarknessOnsetRange", cancellable = true)
 	private void gogFog(CallbackInfoReturnable<Float> cir) {
