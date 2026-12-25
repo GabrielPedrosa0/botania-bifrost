@@ -1,1 +1,8 @@
-net.minecraft.world.level.storage.loot.predicates.LootItemCondition$ContextUser
+net.minecraft.client.multiplayer.ClientLevel$ClientLevelData
+~HorizonHeight
+net.minecraft.client.gui.screens.recipebook.RecipeBookPage
+net.minecraft.client.gui.screens.recipebook.RecipeButton%getDisplay|getColl|isHover
+net.minecraft.client.multiplayer.ClientLevel%orizon|oidDark|inY
+net.minecraft.client.renderer.SkyRenderer%isBelowMinY
+net.minecraft.client.renderer.state.level.SkyRenderState
+net.minecraft.client.renderer.SkyRenderer!isBelowMinY

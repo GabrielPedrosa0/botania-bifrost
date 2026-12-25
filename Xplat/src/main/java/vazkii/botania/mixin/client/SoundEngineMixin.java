@@ -59,7 +59,7 @@ public class SoundEngineMixin {
 				&& sound.getSource() != SoundSource.AMBIENT;
 	}
 
-	@ModifyArg(index = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F"), method = "calculateVolume(FLnet/minecraft/sounds/SoundSource;)F")
+	@ModifyArg(index = 0, at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"), method = "calculateVolume(FLnet/minecraft/sounds/SoundSource;)F")
 	private float bergamuateAttenuate(float volume) {
 		SoundInstance sound = this.tmpSound;
 

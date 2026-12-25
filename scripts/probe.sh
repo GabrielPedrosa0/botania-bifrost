@@ -8,6 +8,7 @@ while read -r c; do
   [ -z "$c" ] && continue
   echo "@@ $c"
   case "$c" in
+    *!*) javap -p -c -cp "$CP" "${c%%!*}" 2>&1 | awk -v m="${c#*!}" '$0 ~ " "m"[(]" && !/^    /{f=1} f{print} /^$/{f=0}' ;;
     *%*) javap -p -cp "$CP" "${c%%%*}" 2>&1 | grep -E "${c#*%}" | grep -v 'lambda\$' | sed 's/net\.minecraft\./nm./g; s/java\.lang\.//g; s/java\.util\.//g' ;;
     ~*) grep -E "${c#\~}" /tmp/classes.txt ;;
     *) javap -p -cp "$CP" "$c" 2>&1 | grep -vE 'Compiled|lambda\$' | sed 's/net\.minecraft\./nm./g; s/java\.lang\.//g; s/java\.util\.//g' ;;
